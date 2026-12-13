@@ -1,0 +1,384 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FC DASHT KHOROG</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101820;color:white;font-family:Arial}
+header{background:#087b48;padding:22px;text-align:center}
+header h1{font-size:30px;margin:0}
+header p{margin:7px}
+nav{display:flex;overflow-x:auto;background:#1c2b35;position:sticky;top:0;z-index:5}
+nav button{background:none;color:white;border:0;padding:15px;white-space:nowrap}
+main{max-width:850px;margin:auto;padding:14px}
+section{display:none}
+section.active{display:block}
+.card{background:#202e39;padding:15px;border-radius:12px;margin:12px 0}
+h2{color:#43d99a}
+input,select,textarea{width:100%;padding:12px;margin:6px 0;border:0;border-radius:8px}
+textarea{min-height:75px}
+.action{background:#087b48;color:white;padding:12px;border:0;border-radius:8px;margin:5px 0;cursor:pointer}
+.delete{background:#b52e38;color:white;border:0;padding:8px;border-radius:7px}
+.item{padding:12px;border-bottom:1px solid #46535c}
+.playerimg{width:75px;height:75px;object-fit:cover;border-radius:10px}
+.badgeimg{width:65px;height:65px;object-fit:contain}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.channel{background:#202e39;padding:16px;text-align:center;border-radius:10px}
+a{color:#43d99a}
+.small{color:#b8c7ce;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚽ FC DASHT</h1>
+<p>KHOROG • OFFICIAL FOOTBALL CLUB</p>
+<p>НАША КОМАНДА — НАША ГОРДОСТЬ</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Главная</button>
+<button onclick="show('players')">Игроки</button>
+<button onclick="show('matches')">Матчи</button>
+<button onclick="show('lineup')">Состав</button>
+<button onclick="show('awards')">Награды</button>
+<button onclick="show('chat')">Чат</button>
+<button onclick="show('telegram')">Telegram</button>
+<button onclick="show('tv')">TV</button>
+</nav>
+
+<main>
+
+<section id="home" class="active">
+<div class="card">
+<h2>FC DASHT KHOROG</h2>
+<h3>Добро пожаловать!</h3>
+<p>Официальное приложение нашей футбольной команды.</p>
+</div>
+<div class="card">
+<h2>Статистика команды</h2>
+<p id="stats"></p>
+</div>
+<div class="card">
+<h2>Последние матчи</h2>
+<div id="homeMatches"></div>
+</div>
+</section>
+
+<section id="players">
+<h2>⚽ Игроки команды</h2>
+<div class="card">
+<input id="pname" placeholder="Имя игрока">
+<input id="pnum" type="number" placeholder="Номер игрока">
+<label>Фотография игрока</label>
+<input id="pimage" type="file" accept="image/*">
+<select id="pstatus">
+<option>Готов играть</option>
+<option>Травма</option>
+<option>Красная карточка</option>
+<option>Дисквалификация</option>
+<option>Не играет сегодня</option>
+</select>
+<button class="action" onclick="addPlayer()">+ Добавить игрока</button>
+</div>
+<div id="playersList"></div>
+</section>
+
+<section id="matches">
+<h2>🏟 Матчи и соперники</h2>
+<div class="card">
+<input id="opponent" placeholder="Название команды соперника">
+<label>Эмблема соперника</label>
+<input id="badge" type="file" accept="image/*">
+<label>Дата матча</label>
+<input id="mdate" type="date">
+<input id="mplace" placeholder="Место проведения">
+<input id="result" placeholder="Результат, например 2:1">
+<button class="action" onclick="addMatch()">+ Добавить матч</button>
+</div>
+<div id="matchesList"></div>
+</section>
+
+<section id="lineup">
+<h2>📋 Состав FC DASHT</h2>
+<div class="card">
+<p>Автоматический состав игроков, готовых играть:</p>
+<div id="lineupList"></div>
+</div>
+<div class="card">
+<h3>Ручной выбор состава</h3>
+<div id="manualList"></div>
+</div>
+</section>
+
+<section id="awards">
+<h2>🏆 Лучший игрок</h2>
+<div class="card">
+<input id="best" placeholder="Имя лучшего игрока">
+<input id="bestimage" type="file" accept="image/*">
+<textarea id="reason" placeholder="За что получил награду?"></textarea>
+<button class="action" onclick="award()">Выдать награду</button>
+</div>
+<div id="awardsList"></div>
+</section>
+
+<section id="chat">
+<h2>💬 Командный чат</h2>
+<div class="card">
+<div id="messages"></div>
+<textarea id="message" placeholder="Написать сообщение..."></textarea>
+<button class="action" onclick="sendMessage()">Отправить сообщение</button>
+<p class="small">Только обычные текстовые сообщения.</p>
+</div>
+</section>
+
+<section id="telegram">
+<h2>✈ Telegram FC DASHT</h2>
+<div class="card">
+<p>Подключение существующей группы команды.</p>
+<input id="tg" placeholder="https://t.me/название_группы">
+<button class="action" onclick="saveTelegram()">Сохранить ссылку</button>
+<div id="tgarea"></div>
+</div>
+</section>
+
+<section id="tv">
+<h2>📺 СПОРТИВНОЕ ТВ</h2>
+<p>Официальные спортивные сервисы и каналы.</p>
+<div class="grid">
+<div class="channel">
+<h3>OKKO SPORT</h3>
+<a href="https://okko.tv/" target="_blank">Открыть OKKO</a>
+</div>
+<div class="channel">
+<h3>МАТЧ ТВ</h3>
+<a href="https://matchtv.ru/" target="_blank">Открыть МАТЧ ТВ</a>
+</div>
+<div class="channel">
+<h3>МАТЧ ПРЕМЬЕР</h3>
+<a href="https://matchpremier.ru/" target="_blank">Открыть</a>
+</div>
+<div class="channel">
+<h3>beIN SPORTS</h3>
+<a href="https://www.beinsports.com/" target="_blank">Открыть</a>
+</div>
+<div class="channel">
+<h3>SKY SPORTS</h3>
+<a href="https://www.skysports.com/" target="_blank">Открыть</a>
+</div>
+<div class="channel">
+<h3>DAZN</h3>
+<a href="https://www.dazn.com/" target="_blank">Открыть</a>
+</div>
+</div>
+</section>
+
+</main>
+
+<script>
+const db={
+players:"fc_players",
+matches:"fc_matches",
+awards:"fc_awards",
+messages:"fc_messages"
+};
+
+function get(key){
+try{return JSON.parse(localStorage.getItem(db[key])||"[]")}
+catch(e){return []}
+}
+function put(key,data){
+localStorage.setItem(db[key],JSON.stringify(data));
+}
+function readImage(file){
+return new Promise(resolve=>{
+if(!file){resolve("");return}
+let reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=()=>resolve("");
+reader.readAsDataURL(file);
+});
+}
+function esc(s){
+return String(s||"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+}[c]));
+}
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+render();
+}
+async function addPlayer(){
+let name=document.getElementById("pname").value.trim();
+let number=document.getElementById("pnum").value;
+let status=document.getElementById("pstatus").value;
+if(!name){alert("Введите имя игрока");return}
+let image=await readImage(document.getElementById("pimage").files[0]);
+let a=get("players");
+a.push({name,number,status,image,selected:false});
+put("players",a);
+document.getElementById("pname").value="";
+document.getElementById("pnum").value="";
+document.getElementById("pimage").value="";
+render();
+}
+async function addMatch(){
+let opponent=document.getElementById("opponent").value.trim();
+if(!opponent){alert("Введите соперника");return}
+let badge=await readImage(document.getElementById("badge").files[0]);
+let a=get("matches");
+a.push({
+opponent,
+badge,
+date:document.getElementById("mdate").value,
+place:document.getElementById("mplace").value,
+result:document.getElementById("result").value
+});
+put("matches",a);
+document.getElementById("opponent").value="";
+document.getElementById("badge").value="";
+document.getElementById("mdate").value="";
+document.getElementById("mplace").value="";
+document.getElementById("result").value="";
+render();
+}
+function removeItem(key,i){
+let a=get(key);
+a.splice(i,1);
+put(key,a);
+render();
+}
+function changeStatus(i,value){
+let a=get("players");
+a[i].status=value;
+put("players",a);
+render();
+}
+function togglePlayer(i,value){
+let a=get("players");
+a[i].selected=value;
+put("players",a);
+render();
+}
+async function award(){
+let name=document.getElementById("best").value.trim();
+if(!name){alert("Введите имя игрока");return}
+let image=await readImage(document.getElementById("bestimage").files[0]);
+let a=get("awards");
+a.push({
+name,
+image,
+reason:document.getElementById("reason").value
+});
+put("awards",a);
+document.getElementById("best").value="";
+document.getElementById("bestimage").value="";
+document.getElementById("reason").value="";
+render();
+}
+function sendMessage(){
+let message=document.getElementById("message").value.trim();
+if(!message)return;
+let a=get("messages");
+a.push({
+text:message,
+time:new Date().toLocaleString()
+});
+put("messages",a);
+document.getElementById("message").value="";
+render();
+}
+function saveTelegram(){
+let link=document.getElementById("tg").value.trim();
+if(!/^https:\/\/t\.me\/[a-zA-Z0-9_+\/-]+/.test(link)){
+alert("Введите правильную ссылку Telegram");
+return;
+}
+localStorage.setItem("fc_telegram",link);
+render();
+}
+function render(){
+let players=get("players");
+let matches=get("matches");
+let awards=get("awards");
+let messages=get("messages");
+
+document.getElementById("stats").innerHTML=
+"Игроков: "+players.length+
+"<br>Матчей: "+matches.length+
+"<br>Наград: "+awards.length;
+
+document.getElementById("playersList").innerHTML=
+players.map((p,i)=>`
+<div class="item">
+${p.image?`<img class="playerimg" src="${p.image}">`:""}
+<h3>${esc(p.name)} №${esc(p.number||"-")}</h3>
+<select onchange="changeStatus(${i},this.value)">
+${["Готов играть","Травма","Красная карточка","Дисквалификация","Не играет сегодня"].map(s=>
+`<option ${p.status===s?"selected":""}>${s}</option>`).join("")}
+</select>
+<button class="delete" onclick="removeItem('players',${i})">Удалить</button>
+</div>`).join("");
+
+let ready=players.filter(p=>p.status==="Готов играть");
+document.getElementById("lineupList").innerHTML=
+ready.length?ready.map(p=>
+`<div class="item">${esc(p.number||"-")} — ${esc(p.name)}</div>`
+).join(""):"Нет готовых игроков";
+
+document.getElementById("manualList").innerHTML=
+players.map((p,i)=>`
+<div class="item">
+<label>
+<input type="checkbox" style="width:auto" ${p.selected?"checked":""}
+onchange="togglePlayer(${i},this.checked)">
+${esc(p.name)} — №${esc(p.number||"-")}
+</label>
+</div>`).join("");
+
+document.getElementById("matchesList").innerHTML=
+matches.map((m,i)=>`
+<div class="card">
+${m.badge?`<img class="badgeimg" src="${m.badge}">`:""}
+<h3>FC DASHT — ${esc(m.opponent)}</h3>
+<p>${esc(m.date)} ${esc(m.place)}</p>
+<p>Результат: ${esc(m.result||"Не указан")}</p>
+<button class="delete" onclick="removeItem('matches',${i})">Удалить матч</button>
+</div>`).join("");
+
+document.getElementById("homeMatches").innerHTML=
+matches.slice(-3).reverse().map(m=>
+`<div class="item">FC DASHT — ${esc(m.opponent)} | ${esc(m.result)}</div>`
+).join("")||"Матчей пока нет";
+
+document.getElementById("awardsList").innerHTML=
+awards.map((a,i)=>`
+<div class="card">
+<h2>🏆 ЛУЧШИЙ ИГРОК</h2>
+${a.image?`<img class="playerimg" src="${a.image}">`:""}
+<h3>⭐ ${esc(a.name)}</h3>
+<p>${esc(a.reason)}</p>
+<button class="delete" onclick="removeItem('awards',${i})">Удалить награду</button>
+</div>`).join("");
+
+document.getElementById("messages").innerHTML=
+messages.map(m=>`
+<div class="item">
+${esc(m.text)}
+<br><small>${esc(m.time)}</small>
+</div>`).join("");
+
+let link=localStorage.getItem("fc_telegram");
+document.getElementById("tgarea").innerHTML=link?
+`<p><a href="${esc(link)}" target="_blank">Открыть группу FC DASHT в Telegram</a></p>`:
+"Группа пока не подключена";
+}
+render();
+</script>
+</body>
+</html>
