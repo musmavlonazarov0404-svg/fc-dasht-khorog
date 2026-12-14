@@ -1,54 +1,804 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#071b16"><meta name="description" content="FC DASHT KHOROG — клубная футбольная платформа: состав, матчи, результаты, результаты, таблицы и статистика.">
-<title>FC DASHT KHOROG | Official Club Platform</title>
-<style>
-:root{--bg:#061711;--panel:#0d261d;--panel2:#123528;--line:#285743;--lime:#c5ff72;--lime2:#8fce4f;--txt:#f5f8f3;--muted:#a9bdb1;--gold:#e5c777;--red:#ff8585;--blue:#8fc7ff;--shadow:0 18px 50px #0005}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% -5%,#1d563b 0,transparent 35%),radial-gradient(ellipse at 5% 30%,#102d22 0,transparent 40%),var(--bg);color:var(--txt);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial}.wrap{max-width:1180px;margin:auto;padding:20px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 0 20px;border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px;min-width:0}.crest{width:54px;height:62px;flex:none;clip-path:polygon(5% 0,95% 0,90% 72%,50% 100%,10% 72%);background:linear-gradient(145deg,#e1ff9d,#6eae45);color:#082016;display:grid;place-items:center;font-weight:1000;font-size:15px;box-shadow:0 6px 25px #9bdd4b33}.brand h1{font-size:clamp(18px,3vw,27px);line-height:1.05;margin:0;letter-spacing:1.2px}.brand small{color:var(--muted);letter-spacing:2px}.topright{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.btn,.tab,.linkbtn{border:1px solid var(--line);background:#153629;color:var(--txt);border-radius:12px;padding:10px 14px;font-weight:750;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover,.linkbtn:hover{border-color:var(--lime);transform:translateY(-1px)}.btn.primary{background:var(--lime);color:#102015;border-color:var(--lime)}.btn.ghost{background:transparent}.lang{min-width:58px}.hero{margin:22px 0;padding:clamp(22px,5vw,38px);border-radius:24px;background:linear-gradient(115deg,#174a33,#0d241b 72%);border:1px solid #376b4e;display:flex;justify-content:space-between;align-items:center;gap:20px;overflow:hidden;box-shadow:var(--shadow);position:relative}.hero:after{content:'UEFA NIGHT';position:absolute;right:3%;bottom:-18px;font-size:clamp(35px,8vw,82px);font-weight:1000;letter-spacing:5px;color:#ffffff08;pointer-events:none}.eyebrow{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:2.5px}.hero h2{font-size:clamp(29px,5vw,48px);line-height:1.03;margin:9px 0}.hero p{color:#c3d4c9;margin:0;max-width:590px;font-size:17px}.hero-mark{font-size:clamp(58px,9vw,100px);opacity:.28;z-index:1}.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 18px}.quick a{padding:13px;border:1px solid var(--line);border-radius:14px;background:#0d261d;color:var(--txt);text-decoration:none;font-weight:750}.quick b{display:block;color:var(--lime);font-size:20px}.tabs{display:flex;gap:8px;overflow:auto;padding:0 0 15px;scrollbar-width:thin}.tab{white-space:nowrap;background:transparent;color:var(--muted);border-radius:30px;padding:10px 16px}.tab.active{background:var(--lime);color:#102015;border-color:var(--lime)}.section{display:none}.section.active{display:block;animation:fade .2s ease}@keyframes fade{from{opacity:.55;transform:translateY(4px)}to{opacity:1;transform:none}}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#102b20,#0a2018);border:1px solid var(--line);border-radius:19px;padding:18px;min-width:0;box-shadow:0 8px 25px #0002}.card h3{margin:0 0 13px;font-size:18px}.span3{grid-column:span 3}.span4{grid-column:span 4}.span5{grid-column:span 5}.span6{grid-column:span 6}.span7{grid-column:span 7}.span8{grid-column:span 8}.span12{grid-column:span 12}.muted{color:var(--muted)}.match{display:flex;align-items:center;justify-content:space-around;gap:12px;text-align:center;padding:12px 0}.team{font-weight:900;font-size:17px}.team small{display:block;color:var(--muted);font-size:11px;font-weight:500}.score{font-size:34px;font-weight:1000;letter-spacing:2px}.pill{display:inline-block;padding:4px 9px;border-radius:30px;background:#244536;color:var(--lime);font-size:11px;font-weight:850}.rows{display:grid;gap:9px}.rowitem{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #244338}.rowitem:last-child{border:0}.player{display:flex;align-items:center;gap:10px;min-width:0}.avatar{width:48px;height:48px;flex:none;border-radius:50%;background:#294b3b;display:grid;place-items:center;color:var(--lime);font-weight:900;overflow:hidden}.avatar img{width:100%;height:100%;object-fit:cover}.status{font-size:12px;font-weight:850}.yes{color:var(--lime)}.no{color:var(--red)}.maybe{color:var(--gold)}.table{width:100%;border-collapse:collapse}.table th,.table td{text-align:left;padding:10px 8px;border-bottom:1px solid #244338}.table th{color:var(--muted);font-size:12px}.table td:first-child{font-weight:800}.contact,.linkgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.contact a,.linktile{color:#102015;background:var(--lime);text-decoration:none;padding:12px 14px;border-radius:12px;font-weight:850;display:flex;align-items:center;justify-content:space-between;gap:8px}.contact a.wa{background:#a5e8b3}.linktile{background:#163b2b;color:var(--txt);border:1px solid var(--line);min-height:68px}.linktile small{display:block;color:var(--muted);font-weight:500}.linktile span:first-child{font-size:22px}.admin{display:none;margin-top:16px}.admin.show{display:block}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:#081c14;color:white;font:inherit}.field textarea{min-height:80px;resize:vertical}.field input[type=file]{padding:8px}.empty{padding:24px;text-align:center;color:var(--muted)}.notice{font-size:12px;color:var(--muted);margin-top:14px}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}.media-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.media-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#0b2118}.media-card img,.media-card video{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#071711}.media-card div{padding:10px}.badge{display:inline-block;border:1px solid #557a51;border-radius:99px;color:var(--lime);padding:3px 8px;font-size:11px}.adminbox{border:1px solid #66874a;background:#132d20;border-radius:14px;padding:14px;margin:12px 0}.hidden{display:none!important}.maplinks{display:flex;gap:8px;flex-wrap:wrap}.maplinks a{color:var(--lime)}footer{padding:25px 0;color:var(--muted);font-size:12px;text-align:center}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e2ffc0;color:#142213;padding:10px 16px;border-radius:99px;font-weight:800;box-shadow:var(--shadow);display:none;z-index:20}.toast.show{display:block}.login{max-width:480px;margin:16px auto}.fine{font-size:11px;color:#91a99a}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-@media(max-width:760px){.wrap{padding:13px}.top{align-items:flex-start}.topright{justify-content:flex-end}.btn{padding:9px 10px}.quick{grid-template-columns:repeat(2,1fr)}.span3,.span4,.span5,.span6,.span7,.span8{grid-column:span 12}.formgrid{grid-template-columns:1fr}.media-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:22px}.hero-mark{font-size:52px}.contact,.linkgrid{grid-template-columns:1fr}.table{font-size:12px}.table th,.table td{padding:8px 5px}}
-</style></head>
-<body><div class="wrap">
-<header class="top"><div class="brand"><div class="crest">FDK</div><div><h1>FC DASHT KHOROG</h1><small>ONE TEAM · ONE FAMILY</small></div></div><div class="topright"><button class="btn ghost lang" id="langBtn" type="button">EN</button><button class="btn" id="adminToggle" type="button">⚙ <span data-i18n="manage">Управление</span></button></div></header>
-<section class="hero"><div><div class="eyebrow" data-i18n="official">ОФИЦИАЛЬНАЯ ПЛАТФОРМА КЛУБА</div><h2 data-i18n="heroTitle">Наша команда.<br>Наша игра.</h2><p data-i18n="heroSub">Матчи, состав, результаты, новости и футбольный мир FC DASHT KHOROG.</p></div><div class="hero-mark">⚽</div></section>
-<div class="quick"><a href="#" data-goto="matches"><b>⚽</b><span data-i18n="matches">Матчи</span></a><a href="#" data-goto="squad"><b>👥</b><span data-i18n="squad">Состав</span></a><a href="#" data-goto="media"><b>▶</b><span data-i18n="media">Медиа</span></a><a href="#" data-goto="sports"><b>🌍</b><span data-i18n="sports">Спорт-мир</span></a></div>
-<nav class="tabs"><button class="tab active" data-tab="home" data-i18n="home">Главная</button><button class="tab" data-tab="matches" data-i18n="matches">Матчи</button><button class="tab" data-tab="squad" data-i18n="squad">Состав</button><button class="tab" data-tab="stats" data-i18n="stats">Таблица и статистика</button><button class="tab" data-tab="media" data-i18n="media">Фото и видео</button><button class="tab" data-tab="sports" data-i18n="sports">Спорт-мир</button><button class="tab" data-tab="contacts" data-i18n="contacts">Связь и карты</button></nav>
-<section id="home" class="section active"><div class="grid"><article class="card span7"><h3 data-i18n="nextMatch">⚽ Ближайший матч</h3><div id="nextMatch"></div></article><article class="card span5"><h3 data-i18n="announcements">📣 Объявления клуба</h3><p class="muted" id="announcement">Здесь будут важные новости, время сбора и информация от тренера.</p></article><article class="card span6"><h3 data-i18n="latestResults">Последние результаты</h3><div id="recentResults" class="rows"></div></article><article class="card span6"><h3 data-i18n="availability">Доступность игроков</h3><div id="availability" class="rows"></div></article><article class="card span12"><h3 data-i18n="latestMedia">Последние публикации клуба</h3><div id="homeMedia" class="media-grid"><div class="empty">Публикации появятся здесь.</div></div></article></div></section>
-<section id="matches" class="section"><div class="card"><div class="sectionhead"><h3 data-i18n="calendar">Календарь матчей и результаты</h3><span class="badge">FC DKH</span></div><div id="matchList"></div></div></section>
-<section id="squad" class="section"><div class="card"><h3 data-i18n="teamSquad">Состав команды</h3><p class="muted" data-i18n="squadHint">Фотография, игровой номер, позиция и статус на ближайший матч.</p><div id="squadList"></div></div></section>
-<section id="stats" class="section"><div class="grid"><article class="card span12"><h3 data-i18n="tableTitle">Турнирная таблица</h3><div class="empty" data-i18n="tableEmpty">Таблица появится после внесения данных турнира.</div></article><article class="card span12"><h3 data-i18n="playerStats">Статистика игроков</h3><div id="playerStats"></div></article></div></section>
-<section id="media" class="section"><div class="card"><h3 data-i18n="clubMedia">Фото, видео и Reels клуба</h3><p class="muted" data-i18n="mediaHint">Официальные публикации клуба. Загружать материалы в этой демонстрации могут только владелец и главный администратор.</p><div id="mediaList" class="media-grid"><div class="empty">Пока нет публикаций.</div></div></div></section>
-<section id="sports" class="section"><div class="grid"><article class="card span12"><h3 data-i18n="footballResults">📊 Результаты и таблицы европейского футбола</h3><p class="muted" data-i18n="resultsOnlyNote">Только результаты завершённых матчей, расписание и турнирные таблицы. Прямых трансляций здесь нет.</p><div class="linkgrid">
-<a class="linktile" href="https://www.uefa.com/uefachampionsleague/fixtures-results/" target="_blank" rel="noopener"><span>🏆</span><span>UEFA Champions League<small>Результаты и календарь</small></span>↗</a>
-<a class="linktile" href="https://www.uefa.com/uefaeuropaleague/fixtures-results/" target="_blank" rel="noopener"><span>🏆</span><span>UEFA Europa League<small>Результаты и календарь</small></span>↗</a>
-<a class="linktile" href="https://www.premierleague.com/tables" target="_blank" rel="noopener"><span>🏴</span><span>Premier League<small>Таблица и результаты · Англия</small></span>↗</a>
-<a class="linktile" href="https://www.laliga.com/en-GB/laliga-easports/standing" target="_blank" rel="noopener"><span>🇪🇸</span><span>LaLiga<small>Таблица · Испания</small></span>↗</a>
-<a class="linktile" href="https://www.bundesliga.com/en/bundesliga/table" target="_blank" rel="noopener"><span>🇩🇪</span><span>Bundesliga<small>Таблица · Германия</small></span>↗</a>
-<a class="linktile" href="https://www.legaseriea.it/en/serie-a/standings" target="_blank" rel="noopener"><span>🇮🇹</span><span>Serie A<small>Таблица · Италия</small></span>↗</a>
-<a class="linktile" href="https://ligue1.com/" target="_blank" rel="noopener"><span>🇫🇷</span><span>Ligue 1<small>Результаты и таблица · Франция</small></span>↗</a>
-<a class="linktile" href="https://www.fifa.com/tournaments" target="_blank" rel="noopener"><span>🌐</span><span>FIFA<small>Турниры, результаты и таблицы</small></span>↗</a>
-</div></article><article class="card span12"><h3 data-i18n="clubCompetition">⚽ Матчи и таблица FC DASHT KHOROG</h3><p class="muted" data-i18n="clubCompetitionHint">Результаты клуба, соперники, календарь и положение в турнире находятся в разделах «Матчи» и «Таблица и статистика».</p><button class="btn primary" type="button" data-goto="matches" data-i18n="openClubMatches">Открыть матчи клуба</button> <button class="btn" type="button" data-goto="stats" data-i18n="openClubTable">Открыть таблицу клуба</button></article></div></section>
-<section id="contacts" class="section"><div class="grid"><article class="card span6"><h3>Telegram FC DASHT KHOROG</h3><p class="muted" data-i18n="tgHint">Официальная группа команды.</p><div class="contact"><a id="tgLink" href="#" target="_blank" rel="noopener">Открыть Telegram ↗</a></div></article><article class="card span6"><h3>WhatsApp FC DASHT KHOROG</h3><p class="muted" data-i18n="waHint">Связь с командой и организационные вопросы.</p><div class="contact"><a class="wa" id="waLink" href="#" target="_blank" rel="noopener">Написать в WhatsApp ↗</a></div></article><article class="card span12"><h3 data-i18n="mapsTitle">📍 Карты и маршрут до поля</h3><p class="muted" data-i18n="mapsHint">Когда клуб добавит адрес стадиона, игроки смогут открыть маршрут в удобной карте.</p><div class="maplinks"><a href="https://maps.google.com/" target="_blank" rel="noopener">Google Maps ↗</a><a href="https://yandex.com/maps/" target="_blank" rel="noopener">Яндекс Карты ↗</a><a href="https://2gis.com/" target="_blank" rel="noopener">2GIS ↗</a></div></article><article class="card span12"><h3 data-i18n="socialTitle">Социальные сети клуба</h3><div class="linkgrid"><a class="linktile" href="https://www.youtube.com/" target="_blank" rel="noopener">▶ YouTube <small>Добавьте официальный канал клуба в панели управления</small>↗</a><a class="linktile" href="https://www.instagram.com/" target="_blank" rel="noopener">◎ Instagram <small>Официальная страница клуба</small>↗</a><a class="linktile" href="https://www.facebook.com/" target="_blank" rel="noopener">f Facebook <small>Страница клуба</small>↗</a><a class="linktile" href="https://t.me/" target="_blank" rel="noopener">✈ Telegram <small>Новости и общение</small>↗</a></div></article></div></section>
-<section class="admin" id="admin"><div class="card"><div class="sectionhead"><h2 data-i18n="adminPanel">⚙ Панель управления клубом</h2><button class="btn" id="logoutBtn" type="button" data-i18n="logout">Выйти</button></div><div id="loginBox" class="login"><p class="muted" data-i18n="loginHint">Войдите под своей ролью администратора. В этой версии вход демонстрационный и не защищает данные на сервере.</p><div class="field"><label data-i18n="role">Роль</label><select id="loginRole"><option value="owner">Владелец</option><option value="chief">Главный администратор</option><option value="admin">Администратор</option></select></div><div class="field" style="margin-top:10px"><label data-i18n="pin">Пароль / PIN</label><input id="loginPin" type="password" placeholder="Введите PIN"></div><button class="btn primary" id="loginBtn" style="margin-top:12px" type="button" data-i18n="login">Войти</button><p class="fine" data-i18n="demoPin">Демо PIN для проверки: владелец 2468 · главный администратор 1357 · администратор 1111. Обязательно заменить при настройке настоящего сервера.</p></div>
-<div id="adminTools" class="hidden"><div class="adminbox"><b id="roleBadge">Роль</b><p class="muted" id="roleInfo"></p><p class="fine" data-i18n="localWarning">Важно: сейчас изменения сохраняются только в браузере этого устройства. Для общей онлайн-работы всех игроков потребуется сервер, база данных, защищённая авторизация и домен.</p></div>
-<div id="ownerTools" class="hidden"><h3 data-i18n="adminAccounts">👑 Три административные роли</h3><p class="muted" data-i18n="adminAccountsHint">Владелец имеет полный доступ. Главный администратор управляет клубным контентом. Третий администратор имеет ограниченный доступ.</p><div class="formgrid"><div class="field"><label>PIN владельца</label><input id="ownerPinNew" type="password" placeholder="Новый PIN владельца"></div><div class="field"><label>PIN главного администратора</label><input id="chiefPinNew" type="password" placeholder="Новый PIN главного администратора"></div><div class="field"><label>PIN администратора</label><input id="adminPinNew" type="password" placeholder="Новый PIN администратора"></div></div><button class="btn primary" id="savePins" type="button" style="margin-top:10px" data-i18n="savePins">Сохранить PIN-коды</button><hr class="divider"></div>
-<div id="contentTools"><h3 data-i18n="clubSettings">Настройки клуба и контакты</h3><div class="formgrid"><div class="field"><label>Telegram URL</label><input id="tgInput" placeholder="https://t.me/club"></div><div class="field"><label>WhatsApp номер с кодом страны</label><input id="waInput" placeholder="992900000000"></div><div class="field"><label data-i18n="announcementLabel">Объявление клуба</label><input id="newsInput" placeholder="Сбор команды в 17:00"></div><div class="field"><label>Адрес стадиона / поля</label><input id="venueAddress" placeholder="Khorog, Tajikistan"></div></div><button class="btn primary" id="saveSettings" type="button" style="margin-top:10px" data-i18n="save">Сохранить</button>
-<hr class="divider"><h3 data-i18n="addMatch">Добавить матч / результат</h3><div class="formgrid"><div class="field"><label>Команда-соперник</label><input id="opponent" placeholder="Название команды"></div><div class="field"><label>Дата и время</label><input id="date" type="datetime-local"></div><div class="field"><label>Место проведения</label><input id="venue" placeholder="Стадион / поле"></div><div class="field"><label>Статус</label><select id="matchStatus"><option value="Предстоящий">Предстоящий</option><option value="Завершён">Завершён</option></select></div><div class="field"><label>Голы FC DASHT KHOROG</label><input id="ourScore" type="number" min="0" placeholder="—"></div><div class="field"><label>Голы соперника</label><input id="theirScore" type="number" min="0" placeholder="—"></div></div><button class="btn primary" id="addMatchBtn" type="button" style="margin-top:10px">Добавить матч</button>
-<hr class="divider"><h3 data-i18n="addPlayer">Добавить игрока</h3><div class="formgrid"><div class="field"><label>Имя и фамилия</label><input id="playerName" placeholder="Имя Фамилия"></div><div class="field"><label>Номер игрока</label><input id="playerNumber" type="number" min="1" max="99" placeholder="10"></div><div class="field"><label>Позиция</label><select id="playerPosition"><option>Вратарь</option><option>Защитник</option><option>Полузащитник</option><option>Нападающий</option></select></div><div class="field"><label>Статус на матч</label><select id="playerStatus"><option value="Играет">Играет</option><option value="Запасной">Запасной</option><option value="Не играет">Не играет</option><option value="Под вопросом">Под вопросом</option></select></div><div class="field"><label>Фото игрока</label><input id="playerPhoto" type="file" accept="image/*"></div></div><button class="btn primary" id="addPlayerBtn" type="button" style="margin-top:10px">Добавить игрока</button>
-<hr class="divider"><h3 data-i18n="uploadMedia">Опубликовать фото / короткое видео / Reels</h3><div class="formgrid"><div class="field"><label>Подпись к публикации</label><input id="mediaCaption" placeholder="Тренировка FC DASHT KHOROG"></div><div class="field"><label>Фото или видео</label><input id="mediaFile" type="file" accept="image/*,video/*"></div></div><button class="btn primary" id="addMediaBtn" type="button" style="margin-top:10px">Опубликовать</button><p class="fine">В этой версии медиа сохраняется локально в браузере. Для больших видео и общей публикации нужен облачный сервер.</p></div>
-<div id="limitedTools" class="hidden"><h3 data-i18n="limitedAdmin">Ограниченный доступ администратора</h3><p class="muted" data-i18n="limitedHint">Третий администратор может просматривать панель и клубные данные, но не может менять состав, результаты, настройки или публиковать медиа.</p></div>
-</div></div></section>
-<footer>FC DASHT KHOROG · ONE TEAM · ONE FAMILY · <span data-i18n="demoFooter">Демонстрационная версия клубной платформы</span></footer></div><div class="toast" id="toast"></div>
-<script>
-const I18N={ru:{manage:'Управление',official:'ОФИЦИАЛЬНАЯ ПЛАТФОРМА КЛУБА',heroTitle:'Наша команда.<br>Наша игра.',heroSub:'Матчи, состав, результаты, новости и футбольный мир FC DASHT KHOROG.',home:'Главная',matches:'Матчи',squad:'Состав',stats:'Таблица и статистика',media:'Фото и видео',sports:'Результаты футбола',contacts:'Связь и карты',nextMatch:'⚽ Ближайший матч',announcements:'📣 Объявления клуба',latestResults:'Последние результаты',availability:'Доступность игроков',latestMedia:'Последние публикации клуба',calendar:'Календарь матчей и результаты',teamSquad:'Состав команды',squadHint:'Фотография, игровой номер, позиция и статус на ближайший матч.',tableTitle:'Турнирная таблица',tableEmpty:'Таблица появится после внесения данных турнира.',playerStats:'Статистика игроков',clubMedia:'Фото, видео и Reels клуба',mediaHint:'Официальные публикации клуба. Загружать материалы могут только владелец и главный администратор.',footballResults:'📊 Результаты и таблицы европейского футбола',resultsOnlyNote:'Только результаты завершённых матчей, расписание и турнирные таблицы. Прямых трансляций здесь нет.',clubCompetition:'⚽ Матчи и таблица FC DASHT KHOROG',clubCompetitionHint:'Результаты клуба, соперники, календарь и положение в турнире находятся в разделах «Матчи» и «Таблица и статистика».',openClubMatches:'Открыть матчи клуба',openClubTable:'Открыть таблицу клуба',tgHint:'Официальная группа команды.',waHint:'Связь с командой и организационные вопросы.',mapsTitle:'📍 Карты и маршрут до поля',mapsHint:'Когда клуб добавит адрес стадиона, игроки смогут открыть маршрут в удобной карте.',socialTitle:'Социальные сети клуба',adminPanel:'⚙ Панель управления клубом',logout:'Выйти',loginHint:'Войдите под своей ролью администратора. В этой версии вход демонстрационный и не защищает данные на сервере.',role:'Роль',pin:'Пароль / PIN',login:'Войти',demoPin:'Демо PIN для проверки: владелец 2468 · главный администратор 1357 · администратор 1111. Обязательно заменить при настройке настоящего сервера.',localWarning:'Важно: сейчас изменения сохраняются только в браузере этого устройства. Для общей онлайн-работы всех игроков потребуется сервер, база данных, защищённая авторизация и домен.',adminAccounts:'👑 Три административные роли',adminAccountsHint:'Владелец имеет полный доступ. Главный администратор управляет клубным контентом. Третий администратор имеет ограниченный доступ.',savePins:'Сохранить PIN-коды',clubSettings:'Настройки клуба и контакты',announcementLabel:'Объявление клуба',save:'Сохранить',addMatch:'Добавить матч / результат',addPlayer:'Добавить игрока',uploadMedia:'Опубликовать фото / короткое видео / Reels',limitedAdmin:'Ограниченный доступ администратора',limitedHint:'Третий администратор может просматривать панель и клубные данные, но не может менять состав, результаты, настройки или публиковать медиа.',demoFooter:'Демонстрационная версия клубной платформы'},en:{manage:'Admin',official:'OFFICIAL CLUB PLATFORM',heroTitle:'One team.<br>One game.',heroSub:'Fixtures, squad, results, news and the football world of FC DASHT KHOROG.',home:'Home',matches:'Fixtures',squad:'Squad',stats:'Table & stats',media:'Photos & videos',sports:'Football results',contacts:'Contacts & maps',nextMatch:'⚽ Next match',announcements:'📣 Club announcements',latestResults:'Latest results',availability:'Player availability',latestMedia:'Latest club posts',calendar:'Fixtures and results',teamSquad:'Team squad',squadHint:'Player photo, shirt number, position and next-match status.',tableTitle:'League table',tableEmpty:'The table will appear after tournament data is added.',playerStats:'Player statistics',clubMedia:'Club photos, videos and Reels',mediaHint:'Official club posts. Only the owner and chief administrator can publish media.',footballResults:'📊 European football results & tables',resultsOnlyNote:'Completed match results, fixtures and league tables only. No live streams here.',clubCompetition:'⚽ FC DASHT KHOROG fixtures & table',clubCompetitionHint:'Club results, opponents, fixtures and league position are available in Fixtures and Table & Stats.',openClubMatches:'Open club fixtures',openClubTable:'Open club table',tgHint:'Official team group.',waHint:'Contact the team and ask organisational questions.',mapsTitle:'📍 Maps and directions to the pitch',mapsHint:'Once the club adds the stadium address, players can open directions in their preferred map app.',socialTitle:'Club social networks',adminPanel:'⚙ Club administration',logout:'Log out',loginHint:'Sign in with your administrator role. This demo login does not secure data on a server.',role:'Role',pin:'Password / PIN',login:'Sign in',demoPin:'Demo PINs: owner 2468 · chief administrator 1357 · administrator 1111. Replace these when configuring a real server.',localWarning:'Important: changes are currently saved only in this device browser. Shared online access requires a server, database, secure authentication and a domain.',adminAccounts:'👑 Three administrator roles',adminAccountsHint:'The owner has full access. The chief administrator manages club content. The third administrator has limited access.',savePins:'Save PINs',clubSettings:'Club settings and contacts',announcementLabel:'Club announcement',save:'Save',addMatch:'Add match / result',addPlayer:'Add player',uploadMedia:'Publish photo / short video / Reel',limitedAdmin:'Limited administrator access',limitedHint:'The third administrator can view the panel and club data but cannot change the squad, results, settings or publish media.',demoFooter:'Demonstration club platform'}};
-const defaults={matches:[],players:[],media:[],tg:'',wa:'',news:'Здесь будут важные новости, время сбора и информация от тренера.',venueAddress:'',pins:{owner:'2468',chief:'1357',admin:'1111'}};let data;try{data={...defaults,...JSON.parse(localStorage.getItem('fdk_v2')||'{}')};data.pins={...defaults.pins,...(data.pins||{})}}catch(e){data=structuredClone(defaults)}let lang=localStorage.getItem('fdk_lang')||'ru',role=null;
-const $=id=>document.getElementById(id);function toast(t){$('toast').textContent=t;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2300)}function save(){try{localStorage.setItem('fdk_v2',JSON.stringify(data));render()}catch(e){toast('Хранилище заполнено. Для видео нужен облачный сервер.')}}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function cls(s){return s==='Играет'?'yes':s==='Не играет'?'no':'maybe'}function dateFmt(v){if(!v)return 'Дата уточняется';let d=new Date(v);return isNaN(d)?v:d.toLocaleString(lang==='ru'?'ru-RU':'en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}function t(k){return I18N[lang][k]||I18N.ru[k]||k}
-function render(){const upcoming=data.matches.filter(m=>m.status==='Предстоящий').sort((a,b)=>new Date(a.date)-new Date(b.date)),next=upcoming[0];$('nextMatch').innerHTML=next?`<div class="match"><div class="team">FC DASHT<br>KHOROG<small>HOME</small></div><div><div class="score">VS</div><span class="pill">${dateFmt(next.date)}</span></div><div class="team">${esc(next.opponent)}<small>AWAY</small></div></div><p class="muted">📍 ${esc(next.venue||'Место уточняется')}</p>`:'<div class="empty">Ближайший матч ещё не добавлен.</div>';
-let done=data.matches.filter(m=>m.status==='Завершён').sort((a,b)=>new Date(b.date)-new Date(a.date));$('recentResults').innerHTML=done.length?done.slice(0,4).map(m=>`<div class="rowitem"><span>FC DASHT KHOROG — ${esc(m.opponent)}</span><b>${m.our} : ${m.their}</b></div>`).join(''):'<div class="muted">Результатов пока нет.</div>';$('availability').innerHTML=data.players.length?data.players.slice(0,6).map(p=>`<div class="rowitem"><span>${esc(p.name)}</span><b class="status ${cls(p.status)}">${esc(p.status)}</b></div>`).join(''):'<div class="muted">Состав ещё не добавлен.</div>';
-$('matchList').innerHTML=data.matches.length?data.matches.slice().sort((a,b)=>new Date(a.date)-new Date(b.date)).map(m=>`<div class="rowitem"><div><b>FC DASHT KHOROG — ${esc(m.opponent)}</b><div class="muted">${dateFmt(m.date)} · ${esc(m.venue||'Место уточняется')}</div></div><div style="text-align:right"><b>${m.status==='Завершён'?m.our+' : '+m.their:'VS'}</b><div class="pill">${esc(m.status)}</div></div></div>`).join(''):'<div class="empty">Матчи появятся после добавления данных.</div>';
-$('squadList').innerHTML=data.players.length?`<table class="table"><thead><tr><th>Фото</th><th>№</th><th>Игрок</th><th>Позиция</th><th>Статус</th></tr></thead><tbody>${data.players.map(p=>`<tr><td><div class="avatar">${p.photo?`<img src="${p.photo}" alt="">`:esc((p.name||'?').slice(0,1).toUpperCase())}</div></td><td>${esc(p.num||'—')}</td><td>${esc(p.name)}</td><td>${esc(p.pos)}</td><td class="status ${cls(p.status)}">${esc(p.status)}</td></tr>`).join('')}</tbody></table>`:'<div class="empty">Состав ещё не опубликован.</div>';$('playerStats').innerHTML=data.players.length?'<div class="muted">Голы, передачи и игровые показатели можно будет добавить в следующем обновлении.</div>':'<div class="empty">Игроки пока не добавлены.</div>';$('announcement').textContent=data.news||'Объявлений пока нет.';
-let tg=$('tgLink'),wa=$('waLink');tg.href=data.tg||'#';wa.href=data.wa?'https://wa.me/'+data.wa.replace(/\D/g,''):'#';tg.style.opacity=data.tg?'1':'.5';wa.style.opacity=data.wa?'1':'.5';$('tgInput').value=data.tg||'';$('waInput').value=data.wa||'';$('newsInput').value=data.news||'';$('venueAddress').value=data.venueAddress||'';
-let cards=(data.media||[]).slice().reverse().map(m=>`<div class="media-card">${m.type==='video'?`<video src="${m.src}" controls playsinline></video>`:`<img src="${m.src}" alt="${esc(m.caption)}">`}<div>${esc(m.caption||'FC DASHT KHOROG')}<div class="fine">${esc(m.by||'Club media')}</div></div></div>`).join('')||'<div class="empty">Пока нет публикаций.</div>';$('mediaList').innerHTML=cards;$('homeMedia').innerHTML=cards;applyLang()}
-function applyLang(){document.documentElement.lang=lang;document.querySelectorAll('[data-i18n]').forEach(el=>{let k=el.dataset.i18n;if(I18N[lang][k])el.innerHTML=I18N[lang][k]});$('langBtn').textContent=lang==='ru'?'EN':'RU'}function setTab(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo({top:0,behavior:'smooth'})}document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();setTab(a.dataset.goto)}));$('langBtn').addEventListener('click',()=>{lang=lang==='ru'?'en':'ru';localStorage.setItem('fdk_lang',lang);render()});
-$('adminToggle').addEventListener('click',()=>{let open=$('admin').classList.toggle('show');if(open)$('admin').scrollIntoView({behavior:'smooth'});$('adminToggle').innerHTML=open?'✕ '+(lang==='ru'?'Закрыть':'Close'):'⚙ '+t('manage')});function setRoleUI(){let owner=role==='owner',chief=role==='chief',editor=owner||chief;$('loginBox').classList.toggle('hidden',!!role);$('adminTools').classList.toggle('hidden',!role);$('ownerTools').classList.toggle('hidden',!owner);$('contentTools').classList.toggle('hidden',!editor);$('limitedTools').classList.toggle('hidden',editor);$('roleBadge').textContent=role==='owner'?'👑 Владелец клуба':role==='chief'?'Главный администратор':'Администратор';$('roleInfo').textContent=owner?'Полный доступ, включая PIN-коды и роли.':chief?'Может управлять составом, матчами, контактами и медиа.':'Режим просмотра без права редактирования.'} $('loginBtn').addEventListener('click',()=>{let r=$('loginRole').value,pin=$('loginPin').value;if(data.pins[r]!==pin){toast(lang==='ru'?'Неверный PIN-код':'Incorrect PIN');return}role=r;$('loginPin').value='';setRoleUI();toast(lang==='ru'?'Вход выполнен':'Signed in')});$('logoutBtn').addEventListener('click',()=>{role=null;setRoleUI();toast(lang==='ru'?'Вы вышли':'Logged out')});$('savePins').addEventListener('click',()=>{if(role!=='owner')return;['owner','chief','admin'].forEach(k=>{let id=k+'PinNew';if($(id).value.trim())data.pins[k]=$(id).value.trim();$(id).value=''});save();toast('PIN-коды обновлены в этом браузере')});
-function canEdit(){if(role!=='owner'&&role!=='chief'){toast('Нет прав на изменение');return false}return true}$('saveSettings').addEventListener('click',()=>{if(!canEdit())return;let tg=$('tgInput').value.trim();if(tg&&!/^https:\/\/(t\.me|telegram\.me)\//i.test(tg)){toast('Проверьте ссылку Telegram');return}data.tg=tg;data.wa=$('waInput').value.trim();data.news=$('newsInput').value.trim();data.venueAddress=$('venueAddress').value.trim();save();toast('Настройки сохранены локально')});$('addMatchBtn').addEventListener('click',()=>{if(!canEdit())return;let opponent=$('opponent').value.trim();if(!opponent){toast('Введите соперника');return}data.matches.push({opponent,date:$('date').value,venue:$('venue').value,status:$('matchStatus').value,our:$('ourScore').value||0,their:$('theirScore').value||0});save();$('opponent').value='';toast('Матч добавлен')});$('addPlayerBtn').addEventListener('click',async()=>{if(!canEdit())return;let name=$('playerName').value.trim();if(!name){toast('Введите имя игрока');return}let file=$('playerPhoto').files[0],photo='';if(file){if(file.size>900000){toast('Фото слишком большое: выберите файл до 900 КБ');return}photo=await readFile(file)}data.players.push({name,num:$('playerNumber').value,pos:$('playerPosition').value,status:$('playerStatus').value,photo});save();$('playerName').value='';$('playerNumber').value='';$('playerPhoto').value='';toast('Игрок добавлен')});function readFile(f){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(f)})}$('addMediaBtn').addEventListener('click',async()=>{if(!canEdit())return;let file=$('mediaFile').files[0],caption=$('mediaCaption').value.trim();if(!file){toast('Выберите фото или видео');return}if(file.size>1400000){toast('Файл больше 1.4 МБ. Для больших видео нужен облачный сервер.');return}let src=await readFile(file);data.media.push({type:file.type.startsWith('video')?'video':'image',src,caption,by:role==='owner'?'Owner':'Chief admin'});save();$('mediaFile').value='';$('mediaCaption').value='';toast('Публикация добавлена')});render();setRoleUI();
-</script></body></html>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FC DASHT KHOROG — Официальный клубный портал</title>
+  <style>
+    :root {
+      --bg-deep: #04081d;
+      --bg-navy: #09123b;
+      --card-bg: #0d1952;
+      --card-bg-2: #12216b;
+      --accent-cyan: #00e5ff;
+      --accent-blue: #2962ff;
+      --text-white: #ffffff;
+      --text-muted: #9eb0e6;
+      --border-glow: rgba(0, 229, 255, 0.22);
+      --border-soft: rgba(255, 255, 255, 0.1);
+      --danger: #ff3b5c;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #112475 0%, var(--bg-navy) 38%, var(--bg-deep) 100%);
+      color: var(--text-white);
+      min-height: 100vh;
+      padding-bottom: 84px;
+    }
+
+    /* ВЕРХНЯЯ ПАНЕЛЬ КАК В ПРИЛОЖЕНИИ UCL */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(4, 8, 29, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .club-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .club-crest {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+      color: #04081d;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+    }
+
+    .club-title h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+
+    .club-title span {
+      display: block;
+      font-size: 11px;
+      color: var(--accent-cyan);
+    }
+
+    .profile-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent-cyan);
+      background: var(--card-bg);
+      color: var(--text-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    /* КРУГЛЫЕ СТОРИС СВЕРХУ КАК В ПРИЛОЖЕНИИ UCL */
+    .stories-row {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 6px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .stories-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .story-item {
+      flex: 0 0 auto;
+      width: 74px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .story-ring {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 6px;
+      border-radius: 50%;
+      padding: 2.5px;
+      background: linear-gradient(135deg, var(--accent-cyan), #7c4dff, #2962ff);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.28);
+    }
+
+    .story-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--card-bg-2);
+      border: 2px solid var(--bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 12px;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .story-item p {
+      margin: 0;
+      font-size: 11px;
+      line-height: 1.2;
+      color: var(--text-white);
+      font-weight: 600;
+    }
+
+    /* КАРТОЧКИ В СТИЛЕ ЛИГИ ЧЕМПИОНОВ */
+    .ucl-card {
+      background: linear-gradient(160deg, var(--card-bg-2) 0%, var(--card-bg) 100%);
+      border: 1px solid var(--border-glow);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(2, 5, 20, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ucl-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 6px;
+    }
+
+    .ucl-card h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .ucl-card p {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* РЕКЛАМНЫЙ БЛОК (КАРТИНКА / GIF / ВИДЕО ДО 10 СЕКУНД) */
+    .ad-media-frame {
+      width: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #060d2e;
+      border: 1px solid var(--border-glow);
+      margin-bottom: 12px;
+    }
+
+    .ad-media-frame img,
+    .ad-media-frame video {
+      width: 100%;
+      max-height: 290px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* БЕЛАЯ КНОПКА КАК КНОПКА "СРАВНИТЬ" В ПРИЛОЖЕНИИ */
+    .btn-ucl-white {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background: #ffffff;
+      color: #050a24;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-ucl-cyan {
+      display: inline-block;
+      width: 100%;
+      text-align: center;
+      background: linear-gradient(90deg, var(--accent-cyan), #38bdf8);
+      color: #04081d;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: none;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-ucl-danger {
+      background: var(--danger);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    /* ВКЛАДКИ КАК В КАРТОЧКЕ ИГРОКА (Обзор / Сезон / Матчи / Новости) */
+    .sub-tabs {
+      display: flex;
+      gap: 18px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      overflow-x: auto;
+    }
+
+    .sub-tab {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 0;
+      cursor: pointer;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .sub-tab.active {
+      color: #ffffff;
+    }
+
+    .sub-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -9px;
+      height: 3px;
+      border-radius: 3px;
+      background: var(--accent-cyan);
+    }
+
+    /* БЛОК "ГЛАВНАЯ СТАТИСТИКА" КАК НА СКРИНШОТЕ С ЛЕВАНДОВСКИ */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .stat-box .num {
+      font-size: 28px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .stat-box .label {
+      font-size: 13px;
+      color: #ffffff;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .stat-box .sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ПЛИТКИ СПОРТИВНЫХ КАНАЛОВ */
+    .channels-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .channel-tile {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 13px;
+      border-radius: 14px;
+      background: rgba(6, 13, 46, 0.85);
+      border: 1px solid var(--border-glow);
+      color: #ffffff;
+      text-decoration: none;
+    }
+
+    .channel-tile strong {
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .channel-tile span {
+      font-size: 11px;
+      color: var(--accent-cyan);
+    }
+
+    /* ФОРМЫ В АДМИНКЕ */
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-glow);
+      background: #060d2e;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status-ok {
+      font-size: 13px;
+      color: var(--accent-cyan);
+      margin-top: 8px;
+    }
+
+    .status-err {
+      font-size: 13px;
+      color: #ff7b93;
+      margin-top: 8px;
+    }
+
+    /* НИЖНЕЕ МЕНЮ НАВИГАЦИИ КАК В ПРИЛОЖЕНИИ ЛИГИ ЧЕМПИОНОВ */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: #050b29;
+      border-top: 1px solid var(--border-soft);
+      display: flex;
+      justify-content: space-around;
+      padding: 8px 4px 10px;
+    }
+
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      color: var(--accent-cyan);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+      line-height: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ -->
+  <header class="top-bar">
+    <div class="club-header">
+      <div class="club-crest">FCDK</div>
+      <div class="club-title">
+        <h1>FC DASHT KHOROG</h1>
+        <span>Официальный портал • Без сторонней рекламы</span>
+      </div>
+    </div>
+    <button type="button" class="profile-btn" title="Вход владельца / главного админа" onclick="openTab('adminView', document.getElementById('navAdminBtn'))">
+      👤
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- КРУГЛЫЕ СТОРИС СВЕРХУ -->
+    <div class="stories-row">
+      <div class="story-item" onclick="openTab('feedView', document.getElementById('navFeedBtn'))">
+        <div class="story-ring"><div class="story-inner">LIVE</div></div>
+        <p>Реклама &amp; Анонсы</p>
+      </div>
+      <div class="story-item" onclick="openTab('channelsView', document.getElementById('navTvBtn'))">
+        <div class="story-ring"><div class="story-inner">TV</div></div>
+        <p>Варзиш ТВ &amp; Okko</p>
+      </div>
+      <div class="story-item" onclick="openTab('playersView', document.getElementById('navPlayersBtn'))">
+        <div class="story-ring"><div class="story-inner">TOP</div></div>
+        <p>Статистика игроков</p>
+      </div>
+      <div class="story-item" onclick="openTab('feedView', document.getElementById('navFeedBtn'))">
+        <div class="story-ring"><div class="story-inner">MEDIA</div></div>
+        <p>Предложка фото/видео</p>
+      </div>
+      <div class="story-item" onclick="openTab('adminView', document.getElementById('navAdminBtn'))">
+        <div class="story-ring"><div class="story-inner">ADMIN</div></div>
+        <p>Вход админа</p>
+      </div>
+    </div>
+
+    <!-- ВКЛАДКА 1: ЛЕНТА (РЕКЛАМА ДО 10 СЕК + ПРЕДЛОЖКА + КАНАЛЫ) -->
+    <section id="feedView" class="view-section">
+
+      <!-- РЕКЛАМНОЕ МЕСТО НА ПЕРВОЙ СТРАНИЦЕ -->
+      <div class="ucl-card">
+        <span class="ucl-tag">ОФИЦИАЛЬНОЕ РЕКЛАМНОЕ МЕСТО • GIF / ВИДЕО ДО 10 СЕК</span>
+        <h2 id="adTitleText">FC DASHT KHOROG — Партнёрский блок</h2>
+        <p id="adDescText">Публикация клубной рекламы, GIF-анимаций и коротких роликов длительностью до 10 секунд.</p>
+
+        <div id="adMediaBox" class="ad-media-frame">
+          <img src="https://via.placeholder.com/960x300/0d1952/00e5ff?text=FC+DASHT+KHOROG+%E2%80%A2+REKLAMA+%2F+GIF+%2F+VIDEO+10+SEC" alt="Рекламный баннер FC DASHT KHOROG" />
+        </div>
+
+        <a id="adCtaBtn" class="btn-ucl-white" href="https://musmavlonazarov0404-svg.github.io/fc-dasht-khorog/" target="_blank" rel="noopener noreferrer">
+          Перейти по рекламной ссылке
+        </a>
+      </div>
+
+      <!-- ПРЕДЛОЖКА ОТ ИГРОКОВ -->
+      <div class="ucl-card">
+        <span class="ucl-tag">ПРЕДЛОЖКА МАТЧЕЙ И ТРЕНИРОВОК</span>
+        <h2>Отправить фото и видео</h2>
+        <p>Игроки отправляют кадры с матчей и тренировок. Главный администратор проверяет материалы и публикует их на сайте.</p>
+        <a class="btn-ucl-cyan" href="ВСТАВЬТЕ_ССЫЛКУ_НА_ВАШУ_GOOGLE_ФОРМУ" target="_blank" rel="noopener noreferrer">
+          Загрузить фото / видео (Google Форма)
+        </a>
+      </div>
+
+      <!-- БЫСТРЫЙ БЛОК СПОРТИВНЫХ КАНАЛОВ НА ГЛАВНОЙ -->
+      <div class="ucl-card">
+        <span class="ucl-tag">ПРЯМЫЕ ССЫЛКИ НА КАНАЛЫ</span>
+        <h2>Спортивные каналы</h2>
+        <p>Таджикские, российские и мировые футбольные каналы в один клик.</p>
+
+        <div class="channels-grid">
+          <a class="channel-tile" href="https://varzishtv.tj/" target="_blank" rel="noopener noreferrer">
+            <strong>Варзиш ТВ</strong>
+            <span>Таджикистан • Спорт</span>
+          </a>
+          <a class="channel-tile" href="https://fft.tj/" target="_blank" rel="noopener noreferrer">
+            <strong>Футбол HD / ФФТ</strong>
+            <span>Таджикистан • Футбол</span>
+          </a>
+          <a class="channel-tile" href="https://okko.tv/sport" target="_blank" rel="noopener noreferrer">
+            <strong>Okko Спорт</strong>
+            <span>Лига чемпионов и лиги</span>
+          </a>
+          <a class="channel-tile" href="https://matchtv.ru/" target="_blank" rel="noopener noreferrer">
+            <strong>Матч ТВ</strong>
+            <span>Прямые эфиры и обзоры</span>
+          </a>
+          <a class="channel-tile" href="https://www.uefa.com/uefachampionsleague/" target="_blank" rel="noopener noreferrer">
+            <strong>UEFA.tv / UCL</strong>
+            <span>Мировой и еврофутбол</span>
+          </a>
+          <a class="channel-tile" href="https://www.fifa.com/fifaplus" target="_blank" rel="noopener noreferrer">
+            <strong>FIFA+</strong>
+            <span>Мировые турниры</span>
+          </a>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ВКЛАДКА 2: ТУРНИР И СЕТКА МАТЧЕЙ -->
+    <section id="tournamentView" class="view-section hidden">
+      <div class="ucl-card">
+        <span class="ucl-tag">ТУРНИРНАЯ СЕТКА</span>
+        <h2>Матчи FC DASHT KHOROG</h2>
+        <p>Расписание ближайших встреч и результаты клуба.</p>
+
+        <div class="channel-tile" style="margin-bottom:10px;">
+          <strong>FC DASHT KHOROG — Соперник (Тур 1)</strong>
+          <span>Стадион Хорог • Скоро</span>
+        </div>
+        <div class="channel-tile">
+          <strong>FC DASHT KHOROG — Соперник (Тур 2)</strong>
+          <span>Плей-офф • В ожидании</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 3: ВСЕ СПОРТИВНЫЕ КАНАЛЫ -->
+    <section id="channelsView" class="view-section hidden">
+      <div class="ucl-card">
+        <span class="ucl-tag">СПОРТ ТВ И ТРАНСЛЯЦИИ</span>
+        <h2>Все спортивные каналы</h2>
+        <p>Быстрый переход на официальные спортивные каналы без всплывающих баннеров на сайте клуба.</p>
+
+        <div class="channels-grid">
+          <a class="channel-tile" href="https://varzishtv.tj/" target="_blank" rel="noopener noreferrer">
+            <strong>Варзиш ТВ (Таджикистан)</strong>
+            <span>Открыть канал →</span>
+          </a>
+          <a class="channel-tile" href="https://fft.tj/" target="_blank" rel="noopener noreferrer">
+            <strong>Футбол HD (Таджикистан)</strong>
+            <span>Открыть портал →</span>
+          </a>
+          <a class="channel-tile" href="https://okko.tv/sport" target="_blank" rel="noopener noreferrer">
+            <strong>Okko Спорт</strong>
+            <span>Открыть трансляции →</span>
+          </a>
+          <a class="channel-tile" href="https://matchtv.ru/" target="_blank" rel="noopener noreferrer">
+            <strong>Матч ТВ</strong>
+            <span>Открыть эфир →</span>
+          </a>
+          <a class="channel-tile" href="https://www.uefa.com/uefachampionsleague/" target="_blank" rel="noopener noreferrer">
+            <strong>UEFA Champions League</strong>
+            <span>Мировой футбол →</span>
+          </a>
+          <a class="channel-tile" href="https://www.fifa.com/fifaplus" target="_blank" rel="noopener noreferrer">
+            <strong>FIFA+ World</strong>
+            <span>Мировые матчи →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 4: КАРТОЧКА ИГРОКА И СТАТИСТИКА КАК НА СКРИНШОТЕ UCL -->
+    <section id="playersView" class="view-section hidden">
+      <div class="ucl-card">
+        <span class="ucl-tag">КАРТОЧКА ИГРОКА • FC DASHT KHOROG</span>
+        <h2>Лидер команды</h2>
+        <p>FC Dasht Khorog • Таджикистан</p>
+
+        <div class="sub-tabs">
+          <button type="button" class="sub-tab">Обзор</button>
+          <button type="button" class="sub-tab active">Сезон</button>
+          <button type="button" class="sub-tab">Матчи</button>
+          <button type="button" class="sub-tab">Новости</button>
+        </div>
+
+        <h3 style="margin: 0 0 12px; font-size: 16px;">Главная статистика</h3>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="num">7</div>
+            <div class="label">Матчи</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">5</div>
+            <div class="label">Голы</div>
+            <div class="sub">0.71 ср. за матч</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">18</div>
+            <div class="label">Всего ударов</div>
+            <div class="sub">2.58 ср. за матч</div>
+          </div>
+          <div class="stat-box">
+            <div class="num">3</div>
+            <div class="label">Голевые пасы</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ВКЛАДКА 5: ЗАКРЫТЫЙ ВХОД ВЛАДЕЛЬЦА И ГЛАВНОГО АДМИНА -->
+    <section id="adminView" class="view-section hidden">
+      <div class="ucl-card">
+        <span class="ucl-tag">ЗАКРЫТАЯ ЗОНА • РЕГИСТРАЦИЯ ОТКЛЮЧЕНА</span>
+        <h2>Доступ владельца и главного администратора</h2>
+        <p>Без доступа владельца или главного администратора никто не может зарегистрироваться на сайте.</p>
+
+        <div id="adminLoginForm">
+          <select id="roleSelect">
+            <option value="owner">Владелец клуба (Owner)</option>
+            <option value="main_admin">Главный администратор (Main Admin)</option>
+          </select>
+          <input type="password" id="passInput" placeholder="Введите секретный ключ доступа" />
+          <button type="button" class="btn-ucl-white" onclick="handleAdminLogin()">Войти в панель управления</button>
+          <div id="loginError" class="status-err"></div>
+        </div>
+
+        <div id="adminControls" class="hidden">
+          <p class="status-ok" id="loggedRoleInfo"></p>
+
+          <h3 style="font-size:16px; margin:14px 0 8px;">1. Опубликовать рекламу на главную (GIF / фото / видео до 10 сек)</h3>
+          <input type="text" id="inputAdTitle" placeholder="Заголовок рекламы" />
+          <input type="url" id="inputAdLink" placeholder="Ссылка при клике (https://...)" />
+          <input type="file" id="inputAdFile" accept="image/*,image/gif,video/mp4,video/webm" />
+          <button type="button" class="btn-ucl-cyan" onclick="publishPromoMedia()">Опубликовать рекламу</button>
+          <div id="promoMsg" class="status-ok"></div>
+
+          <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
+
+          <h3 style="font-size:16px; margin:0 0 8px;">2. Выдать доступ пользователю (только от владельца / глав. админа)</h3>
+          <input type="text" id="memberLoginInput" placeholder="Имя или логин участника" />
+          <select id="memberRoleInput">
+            <option value="moderator">Модератор предложки</option>
+            <option value="editor">Редактор контента</option>
+          </select>
+          <button type="button" class="btn-ucl-white" onclick="grantUserAccess()">Выдать доступ</button>
+          <div id="accessMsg" class="status-ok"></div>
+
+          <div style="margin-top:16px;">
+            <button type="button" class="btn-ucl-danger" onclick="handleAdminLogout()">Выйти из аккаунта</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- НИЖНЯЯ НАВИГАЦИЯ КАК В ПРИЛОЖЕНИИ ЛИГИ ЧЕМПИОНОВ -->
+  <nav class="bottom-nav">
+    <button type="button" id="navFeedBtn" class="nav-btn active" onclick="openTab('feedView', this)">
+      <span class="nav-icon">🏠</span>
+      <span>Лента</span>
+    </button>
+    <button type="button" id="navTourBtn" class="nav-btn" onclick="openTab('tournamentView', this)">
+      <span class="nav-icon">🏆</span>
+      <span>Турнир</span>
+    </button>
+    <button type="button" id="navTvBtn" class="nav-btn" onclick="openTab('channelsView', this)">
+      <span class="nav-icon">📺</span>
+      <span>Каналы</span>
+    </button>
+    <button type="button" id="navPlayersBtn" class="nav-btn" onclick="openTab('playersView', this)">
+      <span class="nav-icon">👕</span>
+      <span>Игроки</span>
+    </button>
+    <button type="button" id="navAdminBtn" class="nav-btn" onclick="openTab('adminView', this)">
+      <span class="nav-icon">•••</span>
+      <span>Админ</span>
+    </button>
+  </nav>
+
+  <script>
+    // Жёсткий запрет самостоятельной регистрации
+    const ALLOW_SELF_REGISTRATION = false;
+    // Пароль владельца / главного администратора (поменяйте на свой при желании)
+    const MASTER_ACCESS_KEY = "dasht2026";
+
+    let authenticatedRole = null;
+
+    function openTab(viewId, btnEl) {
+      document.querySelectorAll(".view-section").forEach(function (sec) {
+        sec.classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(function (btn) {
+        btn.classList.remove("active");
+      });
+      if (btnEl) {
+        btnEl.classList.add("active");
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function registerPublicUser() {
+      if (!ALLOW_SELF_REGISTRATION) {
+        alert("Регистрация запрещена. Доступ выдаёт только владелец или главный администратор.");
+        return false;
+      }
+    }
+
+    function handleAdminLogin() {
+      const role = document.getElementById("roleSelect").value;
+      const pass = document.getElementById("passInput").value;
+      const errBox = document.getElementById("loginError");
+
+      if (role !== "owner" && role !== "main_admin") {
+        errBox.textContent = "Доступ разрешён только владельцу и главному администратору.";
+        return;
+      }
+
+      if (pass !== MASTER_ACCESS_KEY) {
+        errBox.textContent = "Неверный секретный ключ.";
+        return;
+      }
+
+      authenticatedRole = role;
+      errBox.textContent = "";
+      document.getElementById("adminLoginForm").classList.add("hidden");
+      document.getElementById("adminControls").classList.remove("hidden");
+      document.getElementById("loggedRoleInfo").textContent =
+        "Активен доступ: " + (role === "owner" ? "Владелец клуба" : "Главный администратор");
+    }
+
+    function handleAdminLogout() {
+      authenticatedRole = null;
+      document.getElementById("passInput").value = "";
+      document.getElementById("adminControls").classList.add("hidden");
+      document.getElementById("adminLoginForm").classList.remove("hidden");
+    }
+
+    function grantUserAccess() {
+      const msg = document.getElementById("accessMsg");
+      if (authenticatedRole !== "owner" && authenticatedRole !== "main_admin") {
+        msg.textContent = "Ошибка: выдавать доступ может только владелец или главный администратор.";
+        return;
+      }
+      const login = document.getElementById("memberLoginInput").value.trim();
+      const mRole = document.getElementById("memberRoleInput").value;
+      if (!login) {
+        msg.textContent = "Укажите имя или логин участника.";
+        return;
+      }
+      document.getElementById("memberLoginInput").value = "";
+      msg.textContent = "Доступ для «" + login + "» (" + mRole + ") одобрен администратором.";
+    }
+
+    function publishPromoMedia() {
+      const promoMsg = document.getElementById("promoMsg");
+      if (authenticatedRole !== "owner" && authenticatedRole !== "main_admin") {
+        promoMsg.textContent = "Публиковать рекламу может только владелец или главный администратор.";
+        return;
+      }
+
+      const title = document.getElementById("inputAdTitle").value.trim();
+      const link = document.getElementById("inputAdLink").value.trim();
+      const fileInput = document.getElementById("inputAdFile");
+      const file = fileInput.files[0];
+      const box = document.getElementById("adMediaBox");
+
+      if (!file) {
+        promoMsg.textContent = "Выберите фото, GIF или короткое видео (до 10 секунд).";
+        return;
+      }
+
+      const mediaUrl = URL.createObjectURL(file);
+
+      if (file.type.startsWith("video/")) {
+        const testVid = document.createElement("video");
+        testVid.preload = "metadata";
+        testVid.onloadedmetadata = function () {
+          if (testVid.duration > 10.5) {
+            promoMsg.textContent =
+              "Видео длится " + Math.round(testVid.duration) + " сек. Разрешены ролики не длиннее 10 секунд!";
+            URL.revokeObjectURL(mediaUrl);
+            return;
+          }
+          box.innerHTML =
+            '<video src="' + mediaUrl + '" autoplay muted loop playsinline controls></video>';
+          if (title) document.getElementById("adTitleText").textContent = title;
+          if (link) document.getElementById("adCtaBtn").href = link;
+          promoMsg.textContent = "Видео (до 10 сек) опубликовано на первой странице!";
+        };
+        testVid.src = mediaUrl;
+      } else {
+        box.innerHTML = '<img src="' + mediaUrl + '" alt="Рекламный баннер" />';
+        if (title) document.getElementById("adTitleText").textContent = title;
+        if (link) document.getElementById("adCtaBtn").href = link;
+        promoMsg.textContent = "Баннер / GIF опубликован на первой странице!";
+      }
+    }
+  </script>
+</body>
+</html>
