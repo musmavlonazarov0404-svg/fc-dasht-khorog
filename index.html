@@ -182,20 +182,50 @@
       color: var(--text-muted);
     }
 
-    .ad-media-frame {
+    .media-frame {
       width: 100%;
       border-radius: 14px;
       overflow: hidden;
       background: #060d2e;
       border: 1px solid var(--border-glow);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .ad-media-frame img,
-    .ad-media-frame video {
+    .media-frame img {
       width: 100%;
-      max-height: 290px;
+      max-height: 360px;
       object-fit: cover;
+      display: block;
+    }
+
+    .reels-video {
+      width: 100%;
+      max-height: 460px;
+      aspect-ratio: 9 / 16;
+      object-fit: cover;
+      background: #030617;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .post-card {
+      background: rgba(6, 13, 46, 0.88);
+      border: 1px solid var(--border-glow);
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .post-card h4 {
+      margin: 0 0 4px;
+      font-size: 15px;
+      color: #ffffff;
+    }
+
+    .post-meta {
+      font-size: 11px;
+      color: var(--accent-cyan);
+      margin-bottom: 8px;
       display: block;
     }
 
@@ -240,6 +270,7 @@
       border-radius: 10px;
       border: none;
       cursor: pointer;
+      margin-top: 6px;
     }
 
     .btn-ucl-ok {
@@ -251,6 +282,7 @@
       border-radius: 10px;
       border: none;
       cursor: pointer;
+      margin-top: 6px;
     }
 
     .channels-grid {
@@ -362,6 +394,20 @@
       word-break: break-all;
     }
 
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .check-row input[type="checkbox"] {
+      width: auto;
+      margin: 0;
+    }
+
     input, select, textarea {
       width: 100%;
       padding: 11px 12px;
@@ -445,8 +491,8 @@
 
     <div class="stories-row">
       <div class="story-item" onclick="openTab('feedView', document.getElementById('navFeedBtn'))">
-        <div class="story-ring"><div class="story-inner">ADS</div></div>
-        <p>Реклама 10с</p>
+        <div class="story-ring"><div class="story-inner">REELS</div></div>
+        <p>Фото &amp; Рилсы</p>
       </div>
       <div class="story-item" onclick="openTab('tacticsView', document.getElementById('navTacticsBtn'))">
         <div class="story-ring"><div class="story-inner">TAC</div></div>
@@ -466,26 +512,19 @@
       </div>
     </div>
 
-    <!-- ВКЛАДКА 1: ЛЕНТА (РЕКЛАМА ДО 10 СЕК + ПРЕДЛОЖКА + КАНАЛЫ) -->
+    <!-- ВКЛАДКА 1: ЛЕНТА — ФОТО И ВИДЕО-РИЛСЫ (1–3 МИНУТЫ) + ПРЕДЛОЖКА + КАНАЛЫ -->
     <section id="feedView" class="view-section">
       <div class="ucl-card">
-        <span class="ucl-tag">РЕКЛАМНОЕ МЕСТО • GIF / ФОТО / ВИДЕО ДО 10 СЕК</span>
-        <h2 id="adTitleText">FC DASHT KHOROG — Партнёрский блок</h2>
-        <p id="adDescText">Публикация рекламы, GIF-анимаций и коротких роликов до 10 секунд.</p>
-
-        <div id="adMediaBox" class="ad-media-frame">
-          <img src="https://via.placeholder.com/960x300/0d1952/00e5ff?text=FC+DASHT+KHOROG+%E2%80%A2+GIF+%2F+VIDEO+UP+TO+10S" alt="Рекламный баннер" />
-        </div>
-
-        <a id="adCtaBtn" class="btn-ucl-white" href="https://musmavlonazarov0404-svg.github.io/fc-dasht-khorog/" target="_blank" rel="noopener noreferrer">
-          Перейти по рекламной ссылке
-        </a>
+        <span class="ucl-tag">ФОТО И ВИДЕО-РИЛСЫ • ОТ 1 ДО 3 МИНУТ</span>
+        <h2>Лента фото и рилсов FC DASHT KHOROG</h2>
+        <p>Публикация клубных фотографий и видео-рилсов длительностью от 1 до 3 минут (60–180 секунд). Владелец или главный админ добавляет и удаляет записи в разделе «Админ».</p>
+        <div id="mediaFeedList"></div>
       </div>
 
       <div class="ucl-card">
         <span class="ucl-tag">ПРЕДЛОЖКА МАТЧЕЙ И ТРЕНИРОВОК</span>
         <h2>Отправить фото и видео</h2>
-        <p>Игроки отправляют фото и видео с матчей и тренировок. Главный администратор проверяет и публикует.</p>
+        <p>Игроки отправляют фото и видео с матчей и тренировок. Владелец или главный администратор проверяет и публикует.</p>
         <a class="btn-ucl-cyan" href="ВСТАВЬТЕ_ССЫЛКУ_НА_ВАШУ_GOOGLE_ФОРМУ" target="_blank" rel="noopener noreferrer">
           Загрузить фото / видео (Google Форма)
         </a>
@@ -523,7 +562,7 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА 2: ОТДЕЛЬНЫЙ РАЗДЕЛ РАЗБОРА ТАКТИКИ -->
+    <!-- ВКЛАДКА 2: РАЗБОР ТАКТИКИ -->
     <section id="tacticsView" class="view-section hidden">
       <div class="ucl-card">
         <span class="ucl-tag">РАЗБОР ТАКТИКИ • FC DASHT KHOROG</span>
@@ -577,14 +616,13 @@
       </div>
     </section>
 
-    <!-- ВКЛАДКА 5: РЕГИСТРАЦИЯ ЧЕРЕЗ GOOGLE / КОД / ВХОД ВЛАДЕЛЬЦА И АДМИНА -->
+    <!-- ВКЛАДКА 5: ЗАЯВКА ЧЕРЕЗ GOOGLE / КОД / ВХОД ВЛАДЕЛЬЦА И АДМИНА -->
     <section id="adminView" class="view-section hidden">
 
-      <!-- ЗАЯВКА НА РЕГИСТРАЦИЮ ЧЕРЕЗ GOOGLE + ВХОД ПО КОДУ ОТ ВЛАДЕЛЬЦА -->
       <div class="ucl-card">
         <span class="ucl-tag">РЕГИСТРАЦИЯ ЧЕРЕЗ GOOGLE • ТОЛЬКО ПО ОДОБРЕНИЮ ВЛАДЕЛЬЦА</span>
         <h2>Заявка через Google и вход по коду</h2>
-        <p>Без доступа владельца или главного администратора никто не может зарегистрироваться самостоятельно. Сначала отправьте заявку с Google-аккаунтом, дождитесь одобрения владельца и получите от него код.</p>
+        <p>Без доступа владельца или главного администратора никто не может зарегистрироваться самостоятельно. Отправьте заявку с Google-аккаунтом, получите код от владельца и войдите по нему.</p>
 
         <input type="email" id="googleReqEmail" placeholder="Ваш Google-аккаунт (например: name@gmail.com)" />
         <input type="text" id="googleReqName" placeholder="Ваше имя или имя игрока" />
@@ -593,25 +631,24 @@
 
         <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
 
-        <h3 style="margin:0 0 8px; font-size:15px;">Вход по коду, который отправил владелец</h3>
+        <h3 style="margin:0 0 8px; font-size:15px;">Вход по коду от владельца</h3>
         <input type="email" id="memberLoginEmail" placeholder="Ваш одобренный Google / email" />
         <input type="text" id="memberCodeInput" placeholder="Код от владельца (например: DSH-1234)" />
         <button type="button" class="btn-ucl-white" onclick="loginWithOwnerCode()">Войти по коду</button>
         <div id="memberCodeMsg" class="status-ok"></div>
       </div>
 
-      <!-- ВХОД ВЛАДЕЛЬЦА И ГЛАВНОГО АДМИНА -->
       <div class="ucl-card">
         <span class="ucl-tag">ВЛАДЕЛЕЦ И ГЛАВНЫЙ АДМИНИСТРАТОР</span>
         <h2>Вход владельца клуба / Главного админа</h2>
-        <p>Владелец регистрируется по ключу владельца (<b>owner2026</b>) или главному ключу (<b>dasht2026</b>) и сам создаёт и отправляет коды пользователям.</p>
+        <p>Ключ владельца: <b>owner2026</b> • Ключ главного админа: <b>dasht2026</b>.</p>
 
         <div id="ownerLoginBox">
           <select id="adminRoleSelect">
             <option value="owner">Владелец клуба (Owner)</option>
             <option value="main_admin">Главный администратор (Main Admin)</option>
           </select>
-          <input type="password" id="adminKeyInput" placeholder="Ключ владельца (owner2026) или админа (dasht2026)" />
+          <input type="password" id="adminKeyInput" placeholder="Введите ключ (owner2026 или dasht2026)" />
           <button type="button" class="btn-ucl-white" onclick="loginOwnerOrAdmin()">Войти как владелец / глав. админ</button>
           <div id="ownerLoginErr" class="status-err"></div>
         </div>
@@ -619,44 +656,47 @@
         <div id="ownerPanel" class="hidden">
           <p class="status-ok" id="ownerActiveText"></p>
 
-          <!-- 1. ОДОБРЕНИЕ GOOGLE-ЗАЯВОК И ОТПРАВКА КОДА ПОЛЬЗОВАТЕЛЮ -->
-          <h3 style="margin:14px 0 8px; font-size:16px;">1. Заявки через Google и создание кода для пользователя</h3>
-          <p>Одобрите заявку пользователя и скопируйте сгенерированный код, чтобы отправить его пользователю лично.</p>
-          <div id="pendingRequestsBox"></div>
+          <!-- 1. ОПУБЛИКОВАТЬ ФОТО И ВИДЕО-РИЛС (1–3 МИНУТЫ) -->
+          <h3 style="margin:14px 0 8px; font-size:16px;">1. Опубликовать фото или видео-рилс (1–3 минуты)</h3>
+          <p>Для видео-рилса проверьте, что длительность от 60 до 180 секунд (1–3 минуты), либо поставьте галочку ручного подтверждения.</p>
+          <input type="text" id="inputMediaTitle" placeholder="Заголовок фото или рилса" />
+          <input type="url" id="inputMediaLink" placeholder="Ссылка при клике (необязательно, https://...)" />
+          <input type="file" id="inputMediaFile" accept="image/*,image/gif,video/mp4,video/webm,video/quicktime" />
+          <label class="check-row">
+            <input type="checkbox" id="ignoreDurationCheck" />
+            <span>Опубликовать видео даже если браузер не определил точные секунды</span>
+          </label>
+          <button type="button" class="btn-ucl-cyan" onclick="publishPhotoOrReel()">Опубликовать фото / видео-рилс</button>
+          <div id="mediaPublishMsg" class="status-ok"></div>
 
+          <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
+
+          <!-- 2. ЗАЯВКИ ЧЕРЕЗ GOOGLE И СОЗДАНИЕ КОДА ДЛЯ ПОЛЬЗОВАТЕЛЯ -->
+          <h3 style="margin:0 0 8px; font-size:16px;">2. Заявки через Google и создание кода для пользователя</h3>
+          <div id="pendingRequestsBox"></div>
           <input type="email" id="manualCodeEmail" placeholder="Google / email пользователя для выдачи кода" />
-          <button type="button" class="btn-ucl-cyan" onclick="generateCodeForUser()">Создать код для пользователя</button>
+          <button type="button" class="btn-ucl-white" onclick="generateCodeForUser()">Создать код для пользователя</button>
           <div id="generatedCodeDisplay" class="hidden"></div>
 
           <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
 
-          <!-- 2. РУЧНОЕ ДОБАВЛЕНИЕ И УДАЛЕНИЕ ИГРОКА (ФОТО + НОМЕР) -->
-          <h3 style="margin:0 0 8px; font-size:16px;">2. Добавить игрока вручную (фото + номер)</h3>
+          <!-- 3. РУЧНОЕ ДОБАВЛЕНИЕ И УДАЛЕНИЕ ИГРОКА (ФОТО + НОМЕР) -->
+          <h3 style="margin:0 0 8px; font-size:16px;">3. Добавить игрока вручную (фото + номер)</h3>
           <input type="text" id="newPlayerName" placeholder="Имя и фамилия игрока" />
           <input type="number" id="newPlayerNumber" placeholder="Номер игрока (например: 10)" min="1" max="99" />
-          <input type="text" id="newPlayerPos" placeholder="Позиция (например: Нападающий, Защитник)" />
+          <input type="text" id="newPlayerPos" placeholder="Позиция (например: Нападающий)" />
           <input type="file" id="newPlayerPhotoFile" accept="image/*" />
-          <button type="button" class="btn-ucl-white" onclick="addPlayerManually()">Добавить игрока</button>
+          <button type="button" class="btn-ucl-cyan" onclick="addPlayerManually()">Добавить игрока</button>
           <div id="playerAdminMsg" class="status-ok"></div>
 
           <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
 
-          <!-- 3. РУЧНОЕ ДОБАВЛЕНИЕ И УДАЛЕНИЕ РАЗБОРА ТАКТИКИ -->
-          <h3 style="margin:0 0 8px; font-size:16px;">3. Добавить разбор тактики вручную</h3>
-          <input type="text" id="newTacticTitle" placeholder="Название тактики / матча (например: Прессинг 4-3-3)" />
+          <!-- 4. РУЧНОЕ ДОБАВЛЕНИЕ И УДАЛЕНИЕ РАЗБОРА ТАКТИКИ -->
+          <h3 style="margin:0 0 8px; font-size:16px;">4. Добавить разбор тактики вручную</h3>
+          <input type="text" id="newTacticTitle" placeholder="Название тактики / матча" />
           <textarea id="newTacticDesc" rows="3" placeholder="Опишите схему, задачи игроков и разбор тактики..."></textarea>
-          <button type="button" class="btn-ucl-cyan" onclick="addTacticManually()">Опубликовать разбор тактики</button>
+          <button type="button" class="btn-ucl-white" onclick="addTacticManually()">Опубликовать разбор тактики</button>
           <div id="tacticAdminMsg" class="status-ok"></div>
-
-          <hr style="border:none; border-top:1px solid var(--border-soft); margin:16px 0;" />
-
-          <!-- 4. РЕКЛАМА НА ГЛАВНОЙ (GIF / ФОТО / ВИДЕО ДО 10 СЕК) -->
-          <h3 style="margin:0 0 8px; font-size:16px;">4. Реклама на главной (GIF / фото / видео до 10 сек)</h3>
-          <input type="text" id="inputAdTitle" placeholder="Заголовок рекламы" />
-          <input type="url" id="inputAdLink" placeholder="Ссылка при клике (https://...)" />
-          <input type="file" id="inputAdFile" accept="image/*,image/gif,video/mp4,video/webm" />
-          <button type="button" class="btn-ucl-white" onclick="publishPromoMedia()">Опубликовать рекламу</button>
-          <div id="promoMsg" class="status-ok"></div>
 
           <div style="margin-top:16px;">
             <button type="button" class="btn-ucl-danger" style="width:100%;" onclick="logoutOwner()">Выйти</button>
@@ -694,7 +734,20 @@
   <script>
     const OWNER_KEY = "owner2026";
     const MAIN_ADMIN_KEY = "dasht2026";
+    const MIN_REEL_SEC = 60;
+    const MAX_REEL_SEC = 180;
     let currentAdminRole = null;
+
+    const DEFAULT_MEDIA = [
+      {
+        id: "m1",
+        type: "image",
+        title: "FC DASHT KHOROG • Официальный медиа-блок",
+        link: "",
+        durationText: "Фото клуба",
+        src: "https://via.placeholder.com/960x420/0d1952/00e5ff?text=FC+DASHT+KHOROG+%E2%80%A2+PHOTO+%26+REELS+1-3+MIN"
+      }
+    ];
 
     const DEFAULT_PLAYERS = [
       {
@@ -709,8 +762,8 @@
     const DEFAULT_TACTICS = [
       {
         id: "t1",
-        title: "Схема 4-3-3 и быстрый выход из обороны",
-        desc: "Крайние защитники подключаются в атаку, опорный полузащитник страхует центр при потере мяча."
+        title: "Схема 4-3-3 и высокий прессинг",
+        desc: "Компактный блок в центре поля, быстрый перевод мяча на фланги и стандартные розыгрыши."
       }
     ];
 
@@ -726,13 +779,21 @@
     function saveState(key, val) {
       try {
         localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {}
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
+    let mediaPosts = loadState("fcdk_media_reels_v1", DEFAULT_MEDIA);
     let players = loadState("fcdk_players_v1", DEFAULT_PLAYERS);
     let tactics = loadState("fcdk_tactics_v1", DEFAULT_TACTICS);
     let googleRequests = loadState("fcdk_google_req_v1", []);
     let approvedCodes = loadState("fcdk_approved_codes_v1", []);
+
+    function canManageClub() {
+      return currentAdminRole === "owner" || currentAdminRole === "main_admin";
+    }
 
     function openTab(viewId, btnEl) {
       document.querySelectorAll(".view-section").forEach(function (sec) {
@@ -749,8 +810,141 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function canManageClub() {
-      return currentAdminRole === "owner" || currentAdminRole === "main_admin";
+    function renderMediaPosts() {
+      const box = document.getElementById("mediaFeedList");
+      if (!mediaPosts.length) {
+        box.innerHTML = "<p>Фото и видео-рилсы пока не опубликованы.</p>";
+        return;
+      }
+      box.innerHTML = mediaPosts.map(function (item) {
+        const mediaHtml =
+          item.type === "video"
+            ? '<video class="reels-video" src="' + item.src + '" controls playsinline preload="metadata"></video>'
+            : '<img src="' + item.src + '" alt="' + escapeHtml(item.title) + '" />';
+
+        const linkHtml = item.link
+          ? '<a class="btn-ucl-white" style="margin-top:8px;" href="' + escapeAttr(item.link) + '" target="_blank" rel="noopener noreferrer">Открыть ссылку</a>'
+          : "";
+
+        const delHtml = canManageClub()
+          ? '<button type="button" class="btn-ucl-danger" onclick="deleteMediaPost(\'' + item.id + '\')">Удалить публикацию</button>'
+          : "";
+
+        return (
+          '<div class="post-card">' +
+          '<span class="post-meta">' + escapeHtml(item.durationText || "") + "</span>" +
+          "<h4>" + escapeHtml(item.title) + "</h4>" +
+          '<div class="media-frame">' + mediaHtml + "</div>" +
+          linkHtml +
+          delHtml +
+          "</div>"
+        );
+      }).join("");
+    }
+
+    function publishPhotoOrReel() {
+      const msg = document.getElementById("mediaPublishMsg");
+      if (!canManageClub()) {
+        msg.textContent = "Публиковать фото и видео может только владелец или главный администратор.";
+        return;
+      }
+
+      const title = document.getElementById("inputMediaTitle").value.trim() || "Клубный пост FC DASHT KHOROG";
+      const link = document.getElementById("inputMediaLink").value.trim();
+      const fileInput = document.getElementById("inputMediaFile");
+      const file = fileInput.files[0];
+      const skipDuration = document.getElementById("ignoreDurationCheck").checked;
+
+      if (!file) {
+        msg.textContent = "Выберите фото или видео-рилс (1–3 минуты).";
+        return;
+      }
+
+      if (file.type.startsWith("video/")) {
+        const tempUrl = URL.createObjectURL(file);
+        const vid = document.createElement("video");
+        vid.preload = "metadata";
+        vid.onloadedmetadata = function () {
+          const sec = Math.round(vid.duration || 0);
+          URL.revokeObjectURL(tempUrl);
+
+          if (!skipDuration && (sec < MIN_REEL_SEC || sec > MAX_REEL_SEC)) {
+            msg.textContent =
+              "Длительность видео: " +
+              sec +
+              " сек. Нужен ролик от 1 до 3 минут (60–180 сек) или отметьте галочку ниже.";
+            return;
+          }
+
+          readFileAsDataUrlAndSaveVideo(file, title, link, sec > 0 ? "Рилс • " + sec + " сек (1–3 мин)" : "Видео-рилс • 1–3 мин");
+        };
+        vid.onerror = function () {
+          URL.revokeObjectURL(tempUrl);
+          if (!skipDuration) {
+            msg.textContent = "Не удалось прочитать длительность видео. Отметьте галочку ниже для публикации.";
+            return;
+          }
+          readFileAsDataUrlAndSaveVideo(file, title, link, "Видео-рилс • 1–3 мин");
+        };
+        vid.src = tempUrl;
+      } else {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          addMediaItem({
+            id: "m_" + Date.now(),
+            type: "image",
+            title: title,
+            link: link,
+            durationText: "Фото • FC DASHT KHOROG",
+            src: ev.target.result
+          });
+          msg.textContent = "Фото опубликовано в ленте!";
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    function readFileAsDataUrlAndSaveVideo(file, title, link, durationLabel) {
+      const msg = document.getElementById("mediaPublishMsg");
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const ok = addMediaItem({
+          id: "m_" + Date.now(),
+          type: "video",
+          title: title,
+          link: link,
+          durationText: durationLabel,
+          src: ev.target.result
+        });
+        if (ok) {
+          msg.textContent = "Видео-рилс опубликован в ленте!";
+        } else {
+          msg.textContent = "Видео слишком тяжёлое для памяти браузера. Сожмите его или загрузите файл в GitHub.";
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function addMediaItem(postObj) {
+      mediaPosts.unshift(postObj);
+      const saved = saveState("fcdk_media_reels_v1", mediaPosts);
+      if (!saved) {
+        mediaPosts.shift();
+        return false;
+      }
+      document.getElementById("inputMediaTitle").value = "";
+      document.getElementById("inputMediaLink").value = "";
+      document.getElementById("inputMediaFile").value = "";
+      document.getElementById("ignoreDurationCheck").checked = false;
+      renderMediaPosts();
+      return true;
+    }
+
+    function deleteMediaPost(id) {
+      if (!canManageClub()) return;
+      mediaPosts = mediaPosts.filter(function (m) { return m.id !== id; });
+      saveState("fcdk_media_reels_v1", mediaPosts);
+      renderMediaPosts();
     }
 
     function renderPlayers() {
@@ -869,7 +1063,7 @@
       if (!canManageClub()) return;
       const email = document.getElementById("manualCodeEmail").value.trim().toLowerCase();
       if (!email || !email.includes("@")) {
-        alert("Введите email / Google-аккаунт пользователя.");
+        alert("Введите Google / email пользователя.");
         return;
       }
       const code = createRandomCode();
@@ -897,7 +1091,7 @@
       });
 
       if (!found) {
-        msg.textContent = "Доступ запрещён: сначала владелец должен одобрить вашу заявку и выдать код.";
+        msg.textContent = "Доступ запрещён: владелец должен одобрить вашу заявку и выдать код.";
         return;
       }
 
@@ -927,6 +1121,7 @@
       document.getElementById("sessionBadge").textContent =
         role === "owner" ? "Владелец клуба" : "Главный администратор";
 
+      renderMediaPosts();
       renderPlayers();
       renderTactics();
       renderPendingRequests();
@@ -938,6 +1133,7 @@
       document.getElementById("ownerPanel").classList.add("hidden");
       document.getElementById("ownerLoginBox").classList.remove("hidden");
       document.getElementById("sessionBadge").textContent = "Гость • Доступ по коду владельца";
+      renderMediaPosts();
       renderPlayers();
       renderTactics();
     }
@@ -951,8 +1147,7 @@
       const name = document.getElementById("newPlayerName").value.trim();
       const num = document.getElementById("newPlayerNumber").value.trim();
       const pos = document.getElementById("newPlayerPos").value.trim();
-      const fileInput = document.getElementById("newPlayerPhotoFile");
-      const file = fileInput.files[0];
+      const file = document.getElementById("newPlayerPhotoFile").files[0];
 
       if (!name || !num) {
         msg.textContent = "Укажите имя и игровой номер игрока.";
@@ -1028,46 +1223,6 @@
       renderTactics();
     }
 
-    function publishPromoMedia() {
-      const promoMsg = document.getElementById("promoMsg");
-      if (!canManageClub()) {
-        promoMsg.textContent = "Публиковать рекламу может только владелец или главный администратор.";
-        return;
-      }
-      const title = document.getElementById("inputAdTitle").value.trim();
-      const link = document.getElementById("inputAdLink").value.trim();
-      const file = document.getElementById("inputAdFile").files[0];
-      const box = document.getElementById("adMediaBox");
-
-      if (!file) {
-        promoMsg.textContent = "Выберите фото, GIF или короткое видео (до 10 секунд).";
-        return;
-      }
-
-      const url = URL.createObjectURL(file);
-      if (file.type.startsWith("video/")) {
-        const vid = document.createElement("video");
-        vid.preload = "metadata";
-        vid.onloadedmetadata = function () {
-          if (vid.duration > 10.5) {
-            promoMsg.textContent = "Видео длится " + Math.round(vid.duration) + " сек. Разрешено только до 10 секунд!";
-            URL.revokeObjectURL(url);
-            return;
-          }
-          box.innerHTML = '<video src="' + url + '" autoplay muted loop playsinline controls></video>';
-          if (title) document.getElementById("adTitleText").textContent = title;
-          if (link) document.getElementById("adCtaBtn").href = link;
-          promoMsg.textContent = "Видео (до 10 сек) опубликовано!";
-        };
-        vid.src = url;
-      } else {
-        box.innerHTML = '<img src="' + url + '" alt="Реклама" />';
-        if (title) document.getElementById("adTitleText").textContent = title;
-        if (link) document.getElementById("adCtaBtn").href = link;
-        promoMsg.textContent = "Баннер / GIF опубликован!";
-      }
-    }
-
     function escapeHtml(str) {
       return String(str || "")
         .replace(/&/g, "&amp;")
@@ -1076,6 +1231,13 @@
         .replace(/"/g, "&quot;");
     }
 
+    function escapeAttr(url) {
+      const trimmed = String(url || "").trim();
+      if (/^https?:\/\//i.test(trimmed)) return escapeHtml(trimmed);
+      return "#";
+    }
+
+    renderMediaPosts();
     renderPlayers();
     renderTactics();
   </script>
