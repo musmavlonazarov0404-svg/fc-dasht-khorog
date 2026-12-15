@@ -8,8 +8,8 @@
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 16px 16px 76px;
-      font-family: system-ui, -apple-system, sans-serif;
+      padding: 16px 16px 84px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: #0b1220;
       color: #ffffff;
       display: flex;
@@ -33,19 +33,49 @@
       margin: 0;
       font-size: 22px;
       font-weight: 800;
+      letter-spacing: 0.4px;
     }
     .city-tag {
       font-size: 12px;
-      opacity: 0.85;
+      opacity: 0.88;
       text-transform: uppercase;
+      font-weight: 700;
     }
     .hero-box {
       background: #1f2428;
       border-radius: 14px;
       padding: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       text-align: center;
       font-weight: 700;
+      font-size: 14px;
+    }
+    .banner-box {
+      background: #0f4c27;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 16px;
+    }
+    .banner-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      opacity: 0.88;
+      margin-bottom: 8px;
+    }
+    .banner-box img,
+    .banner-box video {
+      width: 100%;
+      max-height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    .banner-caption {
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
     }
     .menu-grid {
       display: grid;
@@ -69,20 +99,44 @@
       font-size: 22px;
       margin-bottom: 6px;
     }
-    .match-card, .panel-box, .post-card {
+    .match-card, .panel-box, .post-card, .channels-card {
       background: #1b7d43;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 14px;
       padding: 14px;
       margin-top: 14px;
     }
-    .match-card h2 {
+    .match-card h2, .channels-card h2 {
       margin: 0 0 8px;
       font-size: 17px;
     }
     .match-card p {
       margin: 4px 0;
       font-size: 14px;
+    }
+    .channel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .channel-link {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0f4c27;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .channel-link span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0.85;
+      margin-top: 2px;
     }
     .field {
       width: 100%;
@@ -161,6 +215,12 @@
     <div id="view-home">
       <div class="hero-box">FC DASHT KHOROG · ОФИЦИАЛЬНЫЙ ПОРТАЛ</div>
 
+      <div class="banner-box">
+        <div class="banner-label">Баннер клуба (фото / GIF / видео)</div>
+        <div id="banner-media"></div>
+        <div id="banner-caption" class="banner-caption"></div>
+      </div>
+
       <div class="menu-grid">
         <button class="menu-btn" onclick="openSection('Игроки')"><span>👥</span>Игроки</button>
         <button class="menu-btn" onclick="openSection('Матчи')"><span>📅</span>Матчи</button>
@@ -179,6 +239,11 @@
       <div id="section-output" class="panel-box">
         Нажмите на любой раздел выше, чтобы открыть данные команды.
       </div>
+
+      <div class="channels-card">
+        <h2>Спортканалы и трансляции</h2>
+        <div id="channels-list" class="channel-list"></div>
+      </div>
     </div>
 
     <div id="view-feed" class="hidden">
@@ -192,7 +257,7 @@
     <div id="view-publish" class="hidden">
       <div id="auth-box" class="panel-box">
         <strong>Вход для публикации</strong>
-        <label>Пароль администратора</label>
+        <label style="display:block; margin-top:10px;">Пароль администратора</label>
         <input id="admin-pass" type="password" class="field" placeholder="Введите пароль" />
         <label>GitHub Token (Contents: Read and write)</label>
         <input id="gh-token" type="password" class="field" placeholder="github_pat_..." />
@@ -201,13 +266,18 @@
       </div>
 
       <div id="publish-box" class="panel-box hidden">
-        <strong>Опубликовать фото или видео в GitHub</strong>
-        <label style="display:block; margin-top:10px;">Заголовок</label>
+        <strong>Опубликовать в GitHub</strong>
+        <label style="display:block; margin-top:10px;">Куда добавить</label>
+        <select id="post-target" class="field">
+          <option value="feed">В ленту новостей</option>
+          <option value="banner">В главный баннер (фото / GIF / видео)</option>
+        </select>
+        <label>Заголовок</label>
         <input id="post-title" type="text" class="field" placeholder="Например: Гол на тренировке" />
         <label>Описание (необязательно)</label>
         <textarea id="post-text" rows="3" class="field" placeholder="Комментарий к публикации"></textarea>
-        <label>Выберите фото или видео (до 25 МБ)</label>
-        <input id="post-file" type="file" accept="image/*,video/*" class="field" />
+        <label>Выберите фото, GIF или видео (до 25 МБ)</label>
+        <input id="post-file" type="file" accept="image/*,image/gif,video/*" class="field" />
         <button id="publish-btn" class="action-btn" onclick="publishPost()">Опубликовать в GitHub</button>
         <button class="secondary-btn" onclick="logoutAdmin()">Выйти</button>
         <div id="publish-status" style="margin-top:10px;"></div>
@@ -228,13 +298,75 @@
     const ADMIN_PASS = "owner2026";
     const MAX_SIZE = 25 * 1024 * 1024;
 
-    const clubData = {
-      "Игроки": ["№ 1 · [Имя Фамилия] · Вратарь · В строю", "№ 9 · [Имя Фамилия] · Нападающий · В строю"],
-      "Матчи": ["[Дата] · [Время] · FC DASHT KHOROG — [Соперник] · [Место]"],
-      "Состав": ["Основа: № 1, № 4 (К), № 8, № 9...", "Тренерский штаб: [Имя Фамилия]"],
-      "Травмы и карточки": ["№ [Номер] · [Имя Фамилия] · Травма / Карточка · [Срок]"],
-      "Результаты": ["[Дата] · FC DASHT KHOROG [Счёт] [Соперник] · [Итог]"]
+    const defaultBanner = {
+      type: "image",
+      media: "",
+      title: "FC DASHT KHOROG · Сезон открыт",
+      text: "Добавьте фото, GIF или видео в баннер через вкладку «Опубликовать»."
     };
+
+    const sportChannels = [
+      { name: "Спортканал 1 (Прямой эфир)", note: "Матчи и обзоры", url: "https://example.com/sport1" },
+      { name: "Спортканал 2 (Футбол / Лиги)", note: "Трансляции и повторы", url: "https://example.com/sport2" },
+      { name: "Клубный канал FC DASHT", note: "Новости и видео из Хорога", url: "https://t.me/" }
+    ];
+
+    const clubData = {
+      "Игроки": [
+        "№ 1 · [Имя Фамилия] · Вратарь · В строю",
+        "№ 4 · [Имя Фамилия] · Защитник · В строю",
+        "№ 8 · [Имя Фамилия] · Полузащитник · В строю",
+        "№ 9 · [Имя Фамилия] · Нападающий · В строю"
+      ],
+      "Матчи": [
+        "[Дата] · [Время] · FC DASHT KHOROG — [Соперник] · [Стадион / Место]"
+      ],
+      "Состав": [
+        "Стартовый состав: № 1, № 4 (К), № 8, № 9...",
+        "Запасные: № 2, № 7, № 11...",
+        "Тренерский штаб: [Имя Фамилия]"
+      ],
+      "Травмы и карточки": [
+        "№ [Номер] · [Имя Фамилия] · Травма / Жёлтая / Красная карточка · [Срок / Статус]"
+      ],
+      "Результаты": [
+        "[Дата] · FC DASHT KHOROG [Счёт] [Соперник] · [Победа / Ничья / Поражение]"
+      ]
+    };
+
+    function renderChannels() {
+      const box = document.getElementById("channels-list");
+      box.innerHTML = sportChannels.map(ch =>
+        "<a class='channel-link' href='" + ch.url + "' target='_blank' rel='noopener noreferrer'>" +
+        ch.name + (ch.note ? "<span>" + ch.note + "</span>" : "") + "</a>"
+      ).join("");
+    }
+
+    function renderBanner(data) {
+      const b = data || defaultBanner;
+      const mediaEl = document.getElementById("banner-media");
+      const capEl = document.getElementById("banner-caption");
+      if (b.media) {
+        mediaEl.innerHTML = b.type === "video"
+          ? "<video src='" + b.media + "' autoplay loop muted playsinline controls></video>"
+          : "<img src='" + b.media + "' alt='" + (b.title || "Баннер") + "' />";
+      } else {
+        mediaEl.innerHTML = "<div style='padding:18px 10px;text-align:center;background:#146c38;border-radius:10px;font-size:13px;'>Медиа баннера ещё не загружено</div>";
+      }
+      const line1 = b.title ? "<strong>" + b.title + "</strong>" : "";
+      const line2 = b.text ? "<div style='margin-top:4px;opacity:0.9;'>" + b.text + "</div>" : "";
+      capEl.innerHTML = line1 + line2;
+    }
+
+    async function loadBanner() {
+      renderBanner(defaultBanner);
+      try {
+        const res = await fetch("banner.json?t=" + Date.now());
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data && typeof data === "object") renderBanner(data);
+      } catch (_) {}
+    }
 
     function switchTab(tab) {
       document.getElementById("view-home").classList.toggle("hidden", tab !== "home");
@@ -243,6 +375,7 @@
       document.getElementById("tab-home").classList.toggle("active", tab === "home");
       document.getElementById("tab-feed").classList.toggle("active", tab === "feed");
       document.getElementById("tab-publish").classList.toggle("active", tab === "publish");
+      if (tab === "home") loadBanner();
       if (tab === "feed") loadFeed();
       if (tab === "publish") syncAuthUI();
     }
@@ -293,6 +426,13 @@
       });
     }
 
+    function encodeUtf8Base64(obj) {
+      const jsonBytes = new TextEncoder().encode(JSON.stringify(obj, null, 2));
+      let bin = "";
+      jsonBytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+
     async function ghGetFile(path, pat) {
       const url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + path + "?ref=" + BRANCH;
       const res = await fetch(url, {
@@ -321,6 +461,7 @@
 
     async function publishPost() {
       const pat = sessionStorage.getItem("dasht_pat");
+      const target = document.getElementById("post-target").value;
       const title = document.getElementById("post-title").value.trim();
       const text = document.getElementById("post-text").value.trim();
       const fileInput = document.getElementById("post-file");
@@ -333,7 +474,7 @@
         return;
       }
       if (!file) {
-        status.textContent = "Выберите фото или видео.";
+        status.textContent = "Выберите фото, GIF или видео.";
         return;
       }
       if (file.size > MAX_SIZE) {
@@ -353,37 +494,48 @@
 
         await ghPutFile(fileName, b64, "Upload " + fileName, pat, null);
 
-        status.textContent = "Обновляю posts.json...";
-        const existing = await ghGetFile("posts.json", pat);
-        let posts = [];
-        let sha = null;
-        if (existing) {
-          sha = existing.sha;
-          const decoded = atob(existing.content.replace(/\n/g, ""));
-          const bytes = Uint8Array.from(decoded, c => c.charCodeAt(0));
-          posts = JSON.parse(new TextDecoder().decode(bytes));
-          if (!Array.isArray(posts)) posts = [];
+        if (target === "banner") {
+          status.textContent = "Обновляю banner.json...";
+          const existingBanner = await ghGetFile("banner.json", pat);
+          const bannerSha = existingBanner ? existingBanner.sha : null;
+          const bannerPayload = {
+            type,
+            media: fileName,
+            title: title || (isVideo ? "Видео-баннер" : "Баннер клуба"),
+            text,
+            updatedAt: new Date().toLocaleString("ru-RU")
+          };
+          await ghPutFile("banner.json", encodeUtf8Base64(bannerPayload), "Update banner.json", pat, bannerSha);
+          status.textContent = "Баннер обновлён! Откройте вкладку «Главная».";
+        } else {
+          status.textContent = "Обновляю posts.json...";
+          const existing = await ghGetFile("posts.json", pat);
+          let posts = [];
+          let sha = null;
+          if (existing) {
+            sha = existing.sha;
+            const decoded = atob(existing.content.replace(/\n/g, ""));
+            const bytes = Uint8Array.from(decoded, c => c.charCodeAt(0));
+            posts = JSON.parse(new TextDecoder().decode(bytes));
+            if (!Array.isArray(posts)) posts = [];
+          }
+
+          const newPost = {
+            id: String(Date.now()),
+            type,
+            title: title || (isVideo ? "Видео" : "Фото"),
+            text,
+            media: fileName,
+            createdAt: new Date().toLocaleString("ru-RU")
+          };
+          posts.unshift(newPost);
+          await ghPutFile("posts.json", encodeUtf8Base64(posts), "Update posts.json", pat, sha);
+          status.textContent = "Опубликовано! Откройте вкладку «Лента».";
         }
-
-        const newPost = {
-          id: String(Date.now()),
-          type,
-          title: title || (isVideo ? "Видео" : "Фото"),
-          text,
-          media: fileName,
-          createdAt: new Date().toLocaleString("ru-RU")
-        };
-        posts.unshift(newPost);
-
-        const jsonBytes = new TextEncoder().encode(JSON.stringify(posts, null, 2));
-        let bin = "";
-        jsonBytes.forEach(b => { bin += String.fromCharCode(b); });
-        await ghPutFile("posts.json", btoa(bin), "Update posts.json", pat, sha);
 
         document.getElementById("post-title").value = "";
         document.getElementById("post-text").value = "";
         fileInput.value = "";
-        status.textContent = "Опубликовано! Откройте вкладку «Лента».";
       } catch (err) {
         status.textContent = "Ошибка: " + err.message;
       } finally {
@@ -420,6 +572,9 @@
         list.innerHTML = "<div class='panel-box'>Ошибка загрузки ленты: " + err.message + "</div>";
       }
     }
+
+    renderChannels();
+    loadBanner();
   </script>
 </body>
 </html>
