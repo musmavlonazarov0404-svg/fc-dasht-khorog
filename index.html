@@ -346,8 +346,7 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 const OWNER = "musmavlonazarov0404-svg";
 const REPO = "fc-dasht-khorog";
 const BRANCH = "main";
-// SHA-256 хеш секретного пароля (в исходном коде открытый пароль не хранится)
-const STAFF_PASS_HASH = "e6a40b305940cc384bc493c9d1cb61d46e835c2f61b0bb71be18c2bc9b940e97";
+const STAFF_PASS_HASH = "363503686f5e64b8d19e72711c48d59b1d458d461fb9e44225461487fbda62a2";
 
 async function sha256Hex(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
