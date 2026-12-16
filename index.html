@@ -3,261 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#050b20">
+<meta name="theme-color" content="#071b16">
 <title>FC DASHT KHOROG — Official Football Club</title>
 <style>
-:root{--bg:#050b20;--panel:#101a38;--panel2:#17254b;--green:#e8c66a;--blue:#2563eb;--muted:#aebbd7;--white:#f6f7ff;--line:#2c3b66;--ok:#7ee787;--warn:#f59e0b}
+:root{--bg:#050b20;--panel:#101a38;--panel2:#17254b;--green:#e8c66a;--muted:#aebbd7;--white:#f6f7ff;--line:#2c3b66}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:20;background:#050b20ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.crest{width:42px;height:48px;display:grid;place-items:center;background:linear-gradient(145deg,#f3d98c,#b88b35);color:#10172f;clip-path:polygon(8% 0,92% 0,86% 76%,50% 100%,14% 76%);font-weight:1000}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.navlinks{display:flex;gap:18px;color:#d4e4da;font-size:14px;flex-wrap:wrap}.navlinks a:hover{color:var(--green)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
-
-.top-monitor-wrap{padding:18px 0 6px;background:linear-gradient(180deg,#081333 0%,var(--bg) 100%)}
-.ad-monitor{position:relative;border-radius:20px;overflow:hidden;border:2px solid #3c59a8;background:radial-gradient(circle at 50% 25%,#2557b8 0%,#0b1c48 58%,#050b20 100%);box-shadow:0 20px 60px rgba(0,0,0,.65)}
-.ad-monitor-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;background:rgba(5,11,32,.78);border-bottom:1px solid rgba(255,255,255,.12);font-size:12px}
-.ad-monitor-tag{background:linear-gradient(90deg,#38bdf8,#818cf8);color:#061024;font-weight:900;padding:3px 9px;border-radius:999px;letter-spacing:.8px;font-size:10px;text-transform:uppercase}
-.ad-monitor-stage{position:relative;width:100%;aspect-ratio:16/9;max-height:390px;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.ad-monitor-stage img,.ad-monitor-stage video{width:100%;height:100%;object-fit:cover;display:block}
-.ad-monitor-poster{width:100%;height:100%;display:grid;place-items:center;padding:20px;text-align:center;background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.35),rgba(16,26,56,.92) 70%)}
-.ad-monitor-poster h2{margin:6px 0;font-size:clamp(20px,3.6vw,34px);letter-spacing:.5px;text-shadow:0 4px 20px rgba(0,0,0,.7)}
-.ad-monitor-caption{padding:10px 14px;background:rgba(8,15,41,.9);border-top:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:#dbeafe}
-
-.hero{padding:48px 0 54px;background:radial-gradient(ellipse at 82% 25%,#293c78 0,transparent 38%),radial-gradient(ellipse at 15% 80%,#342b58 0,transparent 35%),linear-gradient(120deg,#101d46,#050b20 68%);overflow:hidden}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit}.wrap{width:min(1120px,92%);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#050b20ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:.5px}.crest{width:42px;height:48px;display:grid;place-items:center;background:linear-gradient(145deg,#f3d98c,#b88b35);color:#10172f;clip-path:polygon(8% 0,92% 0,86% 76%,50% 100%,14% 76%);font-weight:1000}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2px}.navlinks{display:flex;gap:22px;color:#d4e4da;font-size:14px}.navlinks a:hover{color:var(--green)}.menu{display:none;background:none;border:1px solid var(--line);color:white;border-radius:10px;padding:8px 11px}
+.hero{padding:76px 0 62px;background:radial-gradient(ellipse at 82% 25%,#293c78 0,transparent 38%),radial-gradient(ellipse at 15% 80%,#342b58 0,transparent 35%),linear-gradient(120deg,#101d46,#050b20 68%);overflow:hidden}
 .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:36px}.eyebrow{color:var(--green);font-weight:800;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(42px,7vw,78px);line-height:.98;letter-spacing:-3px;margin:17px 0}.hero h1 span{color:var(--green)}.hero p{color:#c1d3c8;max-width:560px;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:800;border:1px solid var(--line);cursor:pointer}.primary{background:var(--green);color:#102117;border-color:var(--green)}.ghost{background:#ffffff08;color:white}.hero-card{min-height:310px;border:1px solid #47745b;border-radius:28px;padding:26px;background:linear-gradient(150deg,#253a75,#101a38);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 25px 80px #0008}.hero-card .big{font-size:92px;line-height:1;text-align:center;filter:drop-shadow(0 10px 12px #0005)}.hero-card strong{font-size:23px}.hero-card span{color:#c0d8c8;font-size:13px}
-section{padding:62px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px;flex-wrap:wrap}.section-head h2{font-size:clamp(27px,4vw,39px);margin:5px 0 0;letter-spacing:-1px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.card h3{margin:7px 0}.card p{color:var(--muted);margin:6px 0}.icon{font-size:25px}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#e8c66a1c;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
+section{padding:62px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:25px}.section-head h2{font-size:clamp(27px,4vw,39px);margin:5px 0 0;letter-spacing:-1px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.card h3{margin:7px 0}.card p{color:var(--muted);margin:6px 0}.icon{font-size:25px}.pill{display:inline-block;padding:5px 10px;border-radius:99px;background:#e8c66a1c;color:var(--green);font-size:11px;font-weight:800;letter-spacing:1px}
 .media-box{border:1px dashed #527360;border-radius:18px;padding:24px;text-align:center;background:#ffffff05}.media-box input{max-width:100%;margin-top:12px}.media-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}.media-item{background:#0a1230;border-radius:14px;overflow:hidden;border:1px solid var(--line)}.media-item img,.media-item video{width:100%;display:block;max-height:230px;object-fit:cover}.media-item div{padding:9px 12px;font-size:13px;color:var(--muted)}
 .roster{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.player{padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.number{font-size:26px;font-weight:900;color:var(--green)}.player b{display:block}.player small{color:var(--muted)}
-
-.match-board{background:#060b19;border:1px solid #24335c;border-radius:22px;padding:18px;max-width:880px;margin:auto;box-shadow:0 20px 60px rgba(0,0,0,.55)}
-.team-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:#0d162e;padding:6px;border-radius:14px;margin-bottom:14px;border:1px solid #22325c}
-.team-tab{padding:11px 14px;border-radius:10px;border:none;background:transparent;color:#9fb2d9;font-weight:800;cursor:pointer;text-align:center}
-.team-tab.active{background:var(--blue);color:#fff;box-shadow:0 6px 18px rgba(37,99,235,.4)}
-.controls-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:14px}
-.pitch-stage{position:relative;border-radius:18px;overflow:hidden;border:2px solid #2c6e49;background:linear-gradient(180deg,#18703b 0%,#12562d 100%);padding:18px 8px 22px;min-height:450px}
-.pitch-stage.futsal-mode{background:linear-gradient(180deg,#144a75 0%,#0f3657 100%);border-color:#3b82f6}
-.pitch-stage.six-mode{background:linear-gradient(180deg,#156542 0%,#0e492f 100%);border-color:#34d399}
-.pitch-lines{position:absolute;inset:12px;border:2px solid rgba(255,255,255,.35);border-radius:10px;pointer-events:none}
-.pitch-lines:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.35)}
-.pitch-lines:after{content:"";position:absolute;left:50%;top:50%;width:92px;height:92px;border:2px solid rgba(255,255,255,.35);border-radius:50%;transform:translate(-50%,-50%)}
-.line-row{position:relative;z-index:2;display:flex;justify-content:space-around;align-items:center;gap:4px;margin:14px 0}
-.p-node{display:flex;flex-direction:column;align-items:center;min-width:62px;max-width:96px;cursor:pointer;text-align:center}
-.p-avatar-wrap{position:relative;width:52px;height:52px;border-radius:50%;background:#1e293b;color:#f8fafc;border:2.5px solid #fff;display:grid;place-items:center;font-weight:900;font-size:15px;box-shadow:0 6px 14px rgba(0,0,0,.45);overflow:visible}
-.p-photo-img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.p-num{position:absolute;top:-6px;left:-6px;z-index:3;background:#0b132b;color:#fff;border:1.5px solid #fff;border-radius:999px;font-size:10px;font-weight:900;padding:1px 5px}
-.p-pos-badge{position:absolute;bottom:-6px;right:-6px;z-index:3;background:var(--green);color:#0f172a;border:1.5px solid #0b132b;border-radius:6px;font-size:9px;font-weight:900;padding:1px 4px;line-height:1.1}
-.p-card{position:absolute;top:-5px;right:-4px;z-index:3;width:10px;height:14px;border-radius:2px;box-shadow:0 1px 4px rgba(0,0,0,.6)}
-.p-card.yellow{background:#facc15}
-.p-card.red{background:#ef4444}
-.p-rating{margin-top:8px;z-index:2;background:#eab308;color:#111827;font-size:10px;font-weight:900;padding:1px 6px;border-radius:6px}
-.p-rating.good{background:#22c55e;color:#052e16}
-.p-rating.low{background:#ef4444;color:#fff}
-.p-name{margin-top:3px;font-size:11px;font-weight:700;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:90px}
-.p-role{font-size:10px;font-weight:800;color:#fde68a;background:rgba(5,11,32,.75);padding:1px 6px;border-radius:6px;margin-top:2px;border:1px solid rgba(232,198,106,.35)}
-.pitch-footer{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;padding-top:8px;border-top:1px solid rgba(255,255,255,.2);font-size:12px;font-weight:800}
-.subs-box{margin-top:14px;background:#0d162e;border:1px solid #22325c;border-radius:16px;padding:14px}
-.subs-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-.sub-chip{background:#152242;border:1px solid #2b3f73;border-radius:12px;padding:8px 11px;font-size:12px;display:flex;align-items:center;gap:8px;cursor:pointer}
-.sub-mini-photo{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1.5px solid #fff;background:#1e293b;display:grid;place-items:center;font-size:12px;flex-shrink:0}
-.sub-pos{background:#e8c66a26;color:var(--green);padding:1px 6px;border-radius:6px;font-size:10px;font-weight:800}
-
-.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.field{min-width:0;flex:1;background:#080f29;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:white}.field::placeholder{color:#81988a}.smallbtn{background:var(--green);color:#102117;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.danger{background:#532b2b;color:#ffd9d9}.okbtn{background:#1d4ed8;color:#fff}
-.socials{display:flex;flex-wrap:wrap;gap:10px}.socials a{padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700}.socials a:hover{border-color:var(--green)}
+.pitch{position:relative;max-width:760px;margin:auto;aspect-ratio:1.55;border:3px solid #d6f1dc;border-radius:16px;background:repeating-linear-gradient(90deg,#153d69 0,#153d69 12.5%,#194878 12.5%,#194878 25%);overflow:hidden}.pitch:before{content:"";position:absolute;left:50%;top:0;height:100%;border-left:2px solid #d6f1dc}.pitch:after{content:"";position:absolute;left:50%;top:50%;width:18%;aspect-ratio:1;border:2px solid #d6f1dc;border-radius:50%;transform:translate(-50%,-50%)}.spot{position:absolute;z-index:1;transform:translate(-50%,-50%);width:45px;height:45px;border-radius:50%;background:var(--green);color:#102117;border:3px solid white;display:grid;place-items:center;font-size:12px;font-weight:900;box-shadow:0 3px 10px #0005}.pitch-label{position:absolute;z-index:2;bottom:8px;left:10px;font-size:10px;color:#ffffffb5;letter-spacing:1px}
+.formrow{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.field{min-width:0;flex:1;background:#080f29;border:1px solid var(--line);border-radius:10px;padding:11px 12px;color:white}.field::placeholder{color:#81988a}.smallbtn{background:var(--green);color:#102117;border:0;border-radius:10px;padding:10px 14px;font-weight:800;cursor:pointer}.danger{background:#532b2b;color:#ffd9d9}.socials{display:flex;flex-wrap:wrap;gap:10px}.socials a{padding:11px 15px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-weight:700}.socials a:hover{border-color:var(--green)}
 .admin{background:linear-gradient(140deg,#142f24,#0c2119);border:1px solid #466a51;border-radius:20px;padding:22px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hidden{display:none!important}.note{font-size:12px;color:#9eb5a6}.results{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.results a{background:var(--panel);border:1px solid var(--line);padding:16px;border-radius:14px}.results b{display:block;margin-bottom:4px}
-.req-card{background:#080f29;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.status-pending{color:var(--warn);font-weight:700;font-size:12px}.status-approved{color:var(--ok);font-weight:700;font-size:12px}
 footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-@media(max-width:760px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#050b20;padding:18px 4%;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.hero{padding:42px 0 38px}.hero-grid{grid-template-columns:1fr}.hero-card{min-height:220px}.hero-card .big{font-size:65px}.grid{grid-template-columns:1fr}.roster{grid-template-columns:repeat(2,1fr)}.media-grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,1fr)}section{padding:45px 0}.section-head{align-items:start;flex-direction:column}.p-node{min-width:52px}.p-avatar-wrap{width:42px;height:42px;font-size:13px}}
+@media(max-width:760px){.navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#050b20;padding:18px 4%;flex-direction:column;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu{display:block}.hero{padding:55px 0 42px}.hero-grid{grid-template-columns:1fr}.hero-card{min-height:220px}.hero-card .big{font-size:65px}.grid{grid-template-columns:1fr}.roster{grid-template-columns:repeat(2,1fr)}.media-grid{grid-template-columns:repeat(2,1fr)}.admin-grid{grid-template-columns:1fr}.results{grid-template-columns:repeat(2,1fr)}section{padding:45px 0}.section-head{align-items:start;flex-direction:column}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
  <a class="brand" href="#"><div class="crest">FC</div><div>FC DASHT KHOROG<small>OFFICIAL FOOTBALL CLUB</small></div></a>
- <nav class="navlinks" id="navlinks">
-   <a href="#lineup">Составы и схемы</a>
-   <a href="#players">Игроки</a>
-   <a href="#opponents">Соперники</a>
-   <a href="#about">О клубе</a>
-   <a href="#media">Медиа</a>
-   <a href="#ads">Реклама</a>
-   <a href="#links">ТВ и футбол</a>
-   <a href="#admin">Кабинет</a>
- </nav>
+ <nav class="navlinks" id="navlinks"><a href="#about">О клубе</a><a href="#players">Игроки</a><a href="#lineup">Состав</a><a href="#media">Медиа</a><a href="#ads">Реклама</a><a href="#links">ТВ и футбол</a><a href="#register">Регистрация</a><a href="#admin">Кабинет</a></nav>
  <button class="menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
 </div></header>
-
-<div class="top-monitor-wrap">
-  <div class="wrap">
-    <div class="ad-monitor">
-      <div class="ad-monitor-head">
-        <span><span class="ad-monitor-tag">LIVE MONITOR</span> · FC DASHT KHOROG</span>
-        <span class="muted">ФОТО · GIF · ВИДЕО</span>
-      </div>
-      <div id="topMonitorStage" class="ad-monitor-stage"></div>
-      <div class="ad-monitor-caption">
-        <span id="topMonitorText">Главный экран анонсов, партнёров и лучших моментов клуба</span>
-        <a href="#ads" style="color:var(--green);font-weight:700;">Управление рекламой →</a>
-      </div>
-    </div>
-  </div>
-</div>
-
 <main>
-<section id="lineup"><div class="wrap">
-  <div class="section-head">
-    <div><div class="eyebrow">TACTICAL BOARD & LINEUPS</div><h2>Тактическая доска и составы</h2></div>
-    <span class="pill" id="activeFormationBadge">4-3-3 (11×11)</span>
-  </div>
-
-  <div class="match-board">
-    <div class="team-switch">
-      <button class="team-tab active" id="tabHomeTeam" onclick="selectSide('home')">FC DASHT KHOROG</button>
-      <button class="team-tab" id="tabAwayTeam" onclick="selectSide('away')"><span id="awayTabLabel">Команда соперника</span></button>
-    </div>
-
-    <div class="controls-bar">
-      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;flex:1">
-        <label for="formationSelect" class="note" style="font-weight:700">Схема:</label>
-        <select id="formationSelect" class="field" style="max-width:260px;margin:0;padding:8px 10px" onchange="changeFormation(this.value)">
-          <optgroup label="11×11 — Классические">
-            <option value="4-3-3">4-3-3 (11×11)</option>
-            <option value="4-4-2">4-4-2 классика (11×11)</option>
-            <option value="4-2-3-1">4-2-3-1 (11×11)</option>
-            <option value="3-5-2">3-5-2 (11×11)</option>
-            <option value="5-3-2">5-3-2 (11×11)</option>
-            <option value="4-1-4-1">4-1-4-1 опорник (11×11)</option>
-            <option value="3-4-3">3-4-3 атакующий (11×11)</option>
-            <option value="5-4-1">5-4-1 оборона (11×11)</option>
-            <option value="4-5-1">4-5-1 плотный центр (11×11)</option>
-            <option value="4-2-2-2">4-2-2-2 квадрат (11×11)</option>
-          </optgroup>
-          <optgroup label="6×6 — Мини-футбол / Любители">
-            <option value="6-2-2-1">2-2-1 + ВР (6×6)</option>
-            <option value="6-3-1-1">3-1-1 + ВР (6×6)</option>
-            <option value="6-1-3-1">1-3-1 + ВР (6×6)</option>
-            <option value="6-2-1-2">2-1-2 + ВР (6×6)</option>
-          </optgroup>
-          <optgroup label="Футзал 5×5">
-            <option value="futsal-diamond">Футзал 1-2-1 ромб (5×5)</option>
-            <option value="futsal-2-2">Футзал 2-2 квадрат (5×5)</option>
-            <option value="futsal-y">Футзал 1-1-2 Y-схема (5×5)</option>
-            <option value="futsal-3-1">Футзал 3-1 столб (5×5)</option>
-          </optgroup>
-        </select>
-
-        <input id="customOpponentTitle" class="field" style="max-width:220px;margin:0;padding:8px 10px" placeholder="Название соперника" oninput="updateAwayName(this.value)">
-      </div>
-
-      <button class="smallbtn" onclick="resetCurrentSide()">Сбросить схему</button>
-    </div>
-
-    <div id="pitchStage" class="pitch-stage">
-      <div class="pitch-lines"></div>
-      <div id="pitchRows"></div>
-      <div class="pitch-footer">
-        <span id="pitchTeamHeading">FC DASHT KHOROG</span>
-        <span id="pitchFormationText">Схема: 4-3-3</span>
-      </div>
-    </div>
-
-    <div class="subs-box">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-        <b>Замены и запасные</b>
-        <span class="note">Нажмите на игрока на поле или в заменах, чтобы задать фото, позицию, номер, имя или карточку</span>
-      </div>
-      <div class="subs-row" id="subsRow"></div>
-    </div>
-
-    <div id="playerEditor" class="card hidden" style="margin-top:14px;background:#0b132b">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <b>Редактирование игрока: фото и позиция</b>
-        <button class="smallbtn danger" style="padding:6px 10px" onclick="closeEditor()">Закрыть</button>
-      </div>
-      <div class="formrow" style="margin-bottom:8px">
-        <input id="editPlayerName" class="field" placeholder="Имя / фамилия">
-        <input id="editPlayerPos" class="field" placeholder="Позиция (напр. ВР, ЦЗ, ЛВ, ЦН, ПИВ)">
-        <input id="editPlayerNum" class="field" type="number" placeholder="Номер">
-      </div>
-      <div class="formrow" style="margin-bottom:8px">
-        <input id="editPlayerPhoto" class="field" type="file" accept="image/*">
-        <select id="editFromSquad" class="field" onchange="applySquadPlayerToEditor(this.value)">
-          <option value="">Выбрать фото и данные из «Игроков клуба»...</option>
-        </select>
-      </div>
-      <div class="formrow" style="margin-bottom:4px">
-        <input id="editPlayerRating" class="field" type="number" step="0.1" min="1" max="10" placeholder="Оценка (напр. 7.4)">
-        <select id="editPlayerCard" class="field">
-          <option value="none">Без карточки</option>
-          <option value="yellow">Жёлтая карточка</option>
-          <option value="red">Красная карточка</option>
-        </select>
-        <button class="smallbtn okbtn" onclick="savePlayerEdit()">Сохранить игрока</button>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<section class="hero" style="padding-top:36px"><div class="wrap hero-grid">
- <div><div class="eyebrow">KHOROG • TAJIKISTAN • FOOTBALL</div><h1>ONE TEAM.<br><span>ONE DREAM.</span></h1><p>Добро пожаловать на официальный сайт FC DASHT KHOROG. Наша сила — в команде, характере и любви к футболу.</p><div class="actions"><a class="btn primary" href="#lineup">Тактическая доска</a><a class="btn ghost" href="#players">Наша команда</a><a class="btn ghost" href="#opponents">Соперники</a></div></div>
+<section class="hero"><div class="wrap hero-grid">
+ <div><div class="eyebrow">KHOROG • TAJIKISTAN • FOOTBALL</div><h1>ONE TEAM.<br><span>ONE DREAM.</span></h1><p>Добро пожаловать на официальный сайт FC DASHT KHOROG. Наша сила — в команде, характере и любви к футболу.</p><div class="actions"><a class="btn primary" href="#players">Наша команда</a><a class="btn ghost" href="#media">Смотреть медиа</a></div></div>
  <div class="hero-card"><div class="pill">EST. • FC DASHT KHOROG</div><div class="big">⚽</div><div><strong>Вместе к победе</strong><br><span>Дисциплина · Уважение · Победа</span></div></div>
 </div></section>
-
 <section id="about"><div class="wrap"><div class="section-head"><div><div class="eyebrow">WHO WE ARE</div><h2>Больше, чем футбольный клуб</h2></div><p class="muted">Единая команда. Общая цель.</p></div><div class="grid">
  <article class="card"><div class="icon">🛡️</div><h3>Наша философия</h3><p>Играем честно, тренируемся с характером и поддерживаем друг друга.</p></article>
  <article class="card"><div class="icon">🤝</div><h3>Наша команда</h3><p>Каждый игрок важен. Вместе мы создаём историю клуба.</p></article>
  <article class="card"><div class="icon">🏆</div><h3>Наша цель</h3><p>Расти, побеждать и достойно представлять Хорог.</p></article>
 </div></div></section>
-
 <section id="players" style="background:#080f29"><div class="wrap"><div class="section-head"><div><div class="eyebrow">THE SQUAD</div><h2>Игроки клуба</h2></div><span class="pill" id="playerCount">0 PLAYERS</span></div><div class="roster" id="roster"></div><p class="muted" id="emptyRoster">Состав скоро будет опубликован.</p></div></section>
-
-<section id="opponents"><div class="wrap">
-  <div class="section-head">
-    <div><div class="eyebrow">OPPONENTS</div><h2>Команды соперников</h2></div>
-    <span class="pill" id="opponentCount">0 TEAMS</span>
-  </div>
-  <div class="card" style="margin-bottom:16px">
-    <h3>Добавить соперника вручную</h3>
-    <div class="formrow">
-      <input class="field" id="oppName" placeholder="Название команды соперника">
-      <input class="field" id="oppCity" placeholder="Город / турнир (например: Душанбе)">
-      <select class="field" id="oppFormat">
-        <option value="11×11">Большой футбол 11×11</option>
-        <option value="6×6">Формат 6×6</option>
-        <option value="Футзал 5×5">Футзал 5×5</option>
-      </select>
-    </div>
-    <div class="formrow">
-      <input class="field" id="oppPhoto" type="file" accept="image/*">
-      <input class="field" id="oppNote" placeholder="Заметка к матчу / состав соперника">
-      <button class="smallbtn" onclick="addOpponent()">Добавить соперника</button>
-    </div>
-  </div>
-  <div class="roster" id="opponentList"></div>
-  <p class="muted" id="emptyOpponents">Соперники пока не добавлены.</p>
-</div></section>
-
+<section id="lineup"><div class="wrap"><div class="section-head"><div><div class="eyebrow">TACTICAL BOARD</div><h2>Доска состава</h2></div><span class="muted">Пример расстановки 4–3–3</span></div><div class="pitch" id="pitch">
+ <span class="spot" style="left:50%;top:88%">ВР</span>
+ <span class="spot" style="left:18%;top:68%">ЗЩ</span><span class="spot" style="left:39%;top:70%">ЗЩ</span><span class="spot" style="left:61%;top:70%">ЗЩ</span><span class="spot" style="left:82%;top:68%">ЗЩ</span>
+ <span class="spot" style="left:28%;top:45%">ПЗ</span><span class="spot" style="left:50%;top:48%">ПЗ</span><span class="spot" style="left:72%;top:45%">ПЗ</span>
+ <span class="spot" style="left:20%;top:20%">НАП</span><span class="spot" style="left:50%;top:15%">НАП</span><span class="spot" style="left:80%;top:20%">НАП</span><span class="pitch-label">FC DASHT KHOROG • TEAM LINEUP</span>
+</div></div></section>
 <section id="media" style="background:#080f29"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CLUB MEDIA</div><h2>Фото, видео и моменты</h2></div><span class="muted">Лучшие моменты клуба</span></div>
- <div class="media-box"><div style="font-size:30px">📸 🎬</div><b>Медиа-галерея клуба</b><p class="muted">Файлы отображаются в этом браузере, а при подключённом токене в кабинете могут сохраняться в GitHub.</p><input type="file" id="mediaInput" accept="image/*,video/*" multiple><div class="note">Видео: от 1 до 100 секунд. Поддерживаются фото и видео.</div></div><div class="media-grid" id="mediaGrid"></div>
+ <div class="media-box"><div style="font-size:30px">📸 🎬</div><b>Медиа-галерея клуба</b><p class="muted">В демонстрационной версии файлы отображаются только в этом браузере.</p><input type="file" id="mediaInput" accept="image/*,video/*" multiple><div class="note">Видео: от 1 до 100 секунд. Поддерживаются фото и видео.</div></div><div class="media-grid" id="mediaGrid"></div>
 </div></section>
-
 <section id="ads" style="background:linear-gradient(130deg,#101a3c,#080f29)"><div class="wrap">
  <div class="section-head"><div><div class="eyebrow">PARTNER SPOTLIGHT</div><h2>Реклама и партнёры</h2></div><span class="pill">ADVERTISING</span></div>
- <p class="muted">Отдельное место для рекламных фотографий игроков, коротких рекламных видео и GIF. Первый загруженный файл также выводится на главный монитор вверху экрана.</p>
- <div class="media-box"><div style="font-size:30px">📣 ✨</div><b>Рекламная галерея</b><p class="muted">Здесь размещаются рекламные материалы — отдельно от обычной галереи клуба.</p>
+ <p class="muted">Отдельное место для рекламных фотографий игроков, коротких рекламных видео и GIF. Публикации добавляются владельцем или главным администратором.</p>
+ <div class="media-box"><div style="font-size:30px">📣 ✨</div><b>Рекламная галерея</b><p class="muted">Здесь размещаются только рекламные материалы — отдельно от новостей и обычной галереи клуба.</p>
  <input type="file" id="adInput" accept="image/*,video/*,.gif" multiple>
  <div class="note">Видео: от 1 до 20 секунд. Поддерживаются изображения и GIF.</div></div>
  <div class="media-grid" id="adGrid"></div>
  </div></section>
-
 <section id="links"><div class="wrap"><div class="section-head"><div><div class="eyebrow">FOLLOW & FOLLOW FOOTBALL</div><h2>Мы в сети и футбольный мир</h2></div></div>
- <h3>Социальные сети и спортканалы</h3><div class="socials">
-   <a href="https://matchtv.ru" target="_blank" rel="noopener">Матч ТВ ↗</a>
-   <a href="https://okko.tv/sport" target="_blank" rel="noopener">Okko Спорт ↗</a>
-   <a href="https://tvt.tj" target="_blank" rel="noopener">Варзиш ТВ ↗</a>
-   <a href="https://matchtv.ru/channel/futbol" target="_blank" rel="noopener">Футбол HD ↗</a>
-   <a href="https://t.me/" target="_blank" rel="noopener">Telegram ↗</a>
-   <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
-   <a href="https://youtube.com/" target="_blank" rel="noopener">YouTube ↗</a>
- </div>
+ <h3>Социальные сети клуба</h3><div class="socials"><a href="https://t.me/" target="_blank" rel="noopener">Telegram ↗</a><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://youtube.com/" target="_blank" rel="noopener">YouTube ↗</a><a href="https://vk.com/" target="_blank" rel="noopener">VK ↗</a><a href="https://wa.me/" target="_blank" rel="noopener">WhatsApp ↗</a></div>
  <h3 style="margin-top:30px">Европейские чемпионаты и результаты</h3><div class="results">
  <a href="https://www.google.com/search?q=Premier+League+results" target="_blank" rel="noopener"><b>🏴 Premier League</b><span class="muted">Результаты матчей ↗</span></a>
  <a href="https://www.google.com/search?q=La+Liga+results" target="_blank" rel="noopener"><b>🇪🇸 La Liga</b><span class="muted">Результаты матчей ↗</span></a>
@@ -269,795 +70,78 @@ footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);font-s
  <a href="https://www.google.com/search?q=UEFA+Conference+League+results" target="_blank" rel="noopener"><b>⚽ Conference League</b><span class="muted">Результаты матчей ↗</span></a>
  </div></div></section>
 
-<section id="admin" style="background:#080f29"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CLUB ACCESS</div><h2>Вход по email</h2></div><span class="pill">APPROVAL REQUIRED</span></div>
- <div class="admin">
-   <div>
-     <h3>Регистрация / вход по email</h3>
-     <p class="muted">Новая регистрация отправляется на проверку. Аккаунт активируется только после одобрения Владельцем или Главным администратором.</p>
-     <input class="field" id="regName" style="width:100%;margin:5px 0" type="text" placeholder="Ваше имя (например: игрок или тренер)">
-     <input class="field" id="regEmail" style="width:100%;margin:5px 0" type="email" placeholder="Электронная почта">
-     <input class="field" id="regPass" style="width:100%;margin:5px 0" type="password" placeholder="Пароль">
-     <div class="formrow">
-       <button class="smallbtn" onclick="requestRegistration()">Отправить заявку на регистрацию</button>
-       <button class="smallbtn okbtn" onclick="loginApprovedUser()">Войти по email</button>
-     </div>
-     <div id="regMsg" class="note" style="margin-top:8px"></div>
-     <div style="margin-top:14px">
-       <button class="btn ghost" style="padding:8px 14px;font-size:13px" onclick="toggleStaffBox()">Служебный вход</button>
-     </div>
-   </div>
-
-   <div id="staffAuthBox" class="hidden" style="margin-top:18px;padding-top:16px;border-top:1px solid var(--line)">
-     <h3>Служебный вход</h3>
-     <input class="field" id="staffPass" style="width:100%;margin:5px 0" type="password" placeholder="Секретный пароль">
-     <input class="field" id="staffPat" style="width:100%;margin:5px 0" type="password" placeholder="GitHub PAT (github_pat_...)">
-     <select class="field" id="role" style="width:100%;margin:5px 0">
-       <option value="owner">Владелец</option>
-       <option value="chief">Главный администратор</option>
-       <option value="admin">Администратор</option>
-     </select>
-     <div class="formrow">
-       <button class="smallbtn" onclick="unlockStaffMode()">Войти</button>
-       <button class="smallbtn danger" onclick="lockStaffMode()">Выйти</button>
-     </div>
-     <p id="roleInfo" class="note" style="margin-top:8px">Доступ закрыт.</p>
-   </div>
-
-   <div id="approvalPanel" class="hidden" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
-     <h3>Заявки на регистрацию по email (требуется одобрение)</h3>
-     <div id="requestsList"><p class="muted">Заявок пока нет.</p></div>
-   </div>
-
-   <div id="management" class="hidden" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--line)">
-     <h3>Управление игроками</h3>
-     <p class="muted">Добавляйте игрока вручную: номер, фото, позиция и игровой статус.</p>
-     <div class="formrow">
-       <input class="field" id="pName" placeholder="Имя игрока">
-       <input class="field" id="pNumber" type="number" placeholder="Номер">
-       <input class="field" id="pPosition" placeholder="Позиция на поле">
-     </div>
-     <div class="formrow">
-       <input class="field" id="pPhoto" type="file" accept="image/*">
-       <select class="field" id="pStatus"><option value="Играет">Играет</option><option value="Не играет">Не играет</option></select>
-       <button class="smallbtn" onclick="addPlayer()">Добавить игрока</button>
-     </div>
-
-     <div id="publishArea" class="hidden" style="margin-top:18px">
-       <h3>Публикация в монитор / ленту клуба</h3>
-       <div class="formrow">
-         <input class="field" id="postTitle" placeholder="Название публикации или текст для главного монитора">
-         <input class="field" id="monitorFile" type="file" accept="image/*,image/gif,video/*">
-       </div>
-       <div class="formrow">
-         <button class="smallbtn" onclick="publishPost()">Опубликовать объявление</button>
-         <button class="smallbtn okbtn" onclick="updateMonitorFromAdmin()">Обновить главный монитор</button>
-       </div>
-       <div id="ghSyncStatus" class="note"></div>
-       <div id="posts"></div>
-     </div>
-   </div>
- </div>
+<section id="register" style="background:#0a1430"><div class="wrap">
+ <div class="section-head"><div><div class="eyebrow">JOIN THE CLUB</div><h2>Регистрация и заявка на доступ</h2></div><span class="pill">FC DASHT KHOROG</span></div>
+ <div class="card"><p class="muted">Заполните форму, чтобы связаться с клубом или запросить доступ владельца / главного администратора. Пароль автоматически не выдаётся — заявку должен одобрить владелец клуба.</p>
+ <form id="publicRequestForm">
+  <div class="formrow"><input class="field" id="reqName" required placeholder="Ваше имя"><input class="field" id="reqEmail" type="email" required placeholder="Ваш email"><input class="field" id="reqPhone" placeholder="Телефон (необязательно)"></div>
+  <div class="formrow"><select class="field" id="reqType"><option value="Регистрация / связь с клубом">Регистрация / связь с клубом</option><option value="Запрос доступа владельца">Запрос доступа владельца</option><option value="Запрос доступа главного администратора">Запрос доступа главного администратора</option></select></div>
+  <textarea class="field" id="reqMessage" rows="4" style="width:100%" placeholder="Напишите вашу заявку или сообщение" required></textarea>
+  <div class="formrow"><button class="smallbtn" type="submit">Отправить заявку</button></div>
+  <p class="note" id="requestFeedback">В демонстрационной версии заявки сохраняются только в этом браузере. Для получения их с чужих телефонов нужен сервер.</p>
+ </form></div>
 </div></section>
+
+<section id="admin" style="background:#080f29"><div class="wrap"><div class="section-head"><div><div class="eyebrow">CONTROL CENTER</div><h2>Кабинет клуба</h2></div><span class="pill">DEMO MODE</span></div>
+ <div class="admin"><div class="admin-grid">
+ <div><h3>Вход / регистрация</h3><p class="muted">Макет формы для будущей авторизации по email.</p><input class="field" style="width:100%;margin:5px 0" type="email" placeholder="Электронная почта"><input class="field" style="width:100%;margin:5px 0" type="password" placeholder="Пароль"><button class="smallbtn" onclick="alert('Это демонстрация. Подключите Firebase или Supabase Auth для настоящей регистрации по email.')">Войти / зарегистрироваться</button></div>
+ <div><h3>Вход владельца</h3><p class="muted">Введите пароль владельца, чтобы открыть кабинет.</p><input class="field" id="ownerPassword" type="password" autocomplete="current-password" placeholder="Пароль владельца" style="width:100%;margin:5px 0"><button class="smallbtn" onclick="ownerLogin()">Войти как владелец</button><p id="ownerLoginInfo" class="note">Доступ владельца закрыт.</p><hr style="border-color:var(--line);margin:16px 0"><h3>Вход главного администратора</h3><p class="muted">Введите отдельный пароль главного администратора.</p><input class="field" id="chiefPassword" type="password" autocomplete="current-password" placeholder="Пароль главного администратора" style="width:100%;margin:5px 0"><button class="smallbtn" onclick="chiefLogin()">Войти как главный администратор</button><p id="chiefLoginInfo" class="note">Доступ главного администратора закрыт.</p><hr style="border-color:var(--line);margin:16px 0"><h3>Режим просмотра ролей</h3><p class="muted">Демо-переключатель ролей для просмотра интерфейса.</p><select class="field" id="role" style="width:100%"><option value="visitor">Посетитель</option><option value="owner">Владелец</option><option value="chief">Главный администратор</option><option value="admin">Администратор</option></select><p id="roleInfo" class="note">Посетитель: просмотр сайта.</p></div>
+ </div><hr style="border-color:var(--line);margin:22px 0">
+ <div id="management" class="hidden">
+ <div class="card" style="margin-bottom:18px"><h3>📥 Заявки и сообщения посетителей</h3><p class="muted">Этот список виден только после входа владельца или главного администратора. Можно отметить заявку как рассмотренную или удалить её.</p><div id="requestInbox"></div><p class="note">Данные демонстрационной версии хранятся в localStorage этого браузера и не синхронизируются между устройствами.</p></div>
+ <h3>Управление игроками</h3><p class="muted">Добавляйте игрока вручную: номер, фото, позиция и игровой статус.</p>
+ <div class="formrow"><input class="field" id="pName" placeholder="Имя игрока"><input class="field" id="pNumber" type="number" placeholder="Номер"><input class="field" id="pPosition" placeholder="Позиция на поле"></div>
+ <div class="formrow"><input class="field" id="pPhoto" type="file" accept="image/*"><select class="field" id="pStatus"><option value="Играет">Играет</option><option value="Не играет">Не играет</option></select><button class="smallbtn" onclick="addPlayer()">Добавить игрока</button></div><p class="note">В демо игроки хранятся в памяти страницы и исчезнут после перезагрузки.</p>
+ <div id="publishArea" class="hidden"><h3>Публикация клуба</h3><p class="muted">Доступна владельцу и главному администратору.</p><input class="field" id="postTitle" placeholder="Название публикации" style="width:100%;margin-bottom:8px"><button class="smallbtn" onclick="publishPost()">Опубликовать объявление</button><div id="posts"></div></div>
+ </div><p class="note" style="margin-top:18px">Контакт клуба: musmavlonazarov0404@gmail.com. Важно: пароли owner2026 и owner 1197 встроены в демонстрационный HTML-код и его можно посмотреть в исходнике. Это НЕ безопасная защита для настоящего сайта. Для реального запуска настройте серверную авторизацию и храните пароль только в защищённой системе, а не в HTML/JavaScript.</p>
+ </div></div></section>
 </main>
-
 <footer><div class="wrap foot"><b>FC DASHT KHOROG</b><span>THE NIGHT IS OURS • ONE TEAM, ONE DREAM</span><span>© <span id="year"></span> FC DASHT KHOROG</span></div></footer>
-
 <script>
-const OWNER = "musmavlonazarov0404-svg";
-const REPO = "fc-dasht-khorog";
-const BRANCH = "main";
-const STAFF_PASS_HASH = "363503686f5e64b8d19e72711c48d59b1d458d461fb9e44225461487fbda62a2";
+const players=[];
+function renderPlayers(){const root=document.getElementById('roster');root.innerHTML='';players.forEach((p,i)=>{const el=document.createElement('div');el.className='player';const img=document.createElement('img');img.alt='Фото '+p.name;img.style.cssText='width:100%;height:145px;object-fit:cover;border-radius:11px;margin-bottom:10px;background:#1a2850';if(p.photo)img.src=p.photo;else img.src='data:image/svg+xml;charset=UTF-8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><rect width="100%" height="100%" fill="#1a2850"/><text x="50%" y="55%" fill="#e8c66a" font-size="54" text-anchor="middle">⚽</text></svg>');el.appendChild(img);const num=document.createElement('div');num.className='number';num.textContent=String(p.number||'—').padStart(2,'0');el.appendChild(num);const name=document.createElement('b');name.textContent=p.name;el.appendChild(name);const pos=document.createElement('small');pos.textContent=(p.position||'Позиция не указана')+' • '+(p.status||'Статус не указан');pos.style.display='block';pos.style.color=(p.status==='Играет'?'#b9e889':'#f0bd83');el.appendChild(pos);const del=document.createElement('button');del.className='smallbtn danger remove hidden';del.style.marginTop='10px';del.textContent='Удалить';del.dataset.i=i;del.onclick=()=>{players.splice(i,1);renderPlayers()};el.appendChild(del);root.appendChild(el)});document.getElementById('playerCount').textContent=players.length+' PLAYERS';document.getElementById('emptyRoster').classList.toggle('hidden',players.length>0);syncRole()}
+function addPlayer(){const name=document.getElementById('pName').value.trim(),number=document.getElementById('pNumber').value,position=document.getElementById('pPosition').value.trim(),status=document.getElementById('pStatus').value,file=document.getElementById('pPhoto').files[0];if(!name){alert('Введите имя игрока');return}const save=photo=>{players.push({name,number,position,status,photo});document.getElementById('pName').value='';document.getElementById('pNumber').value='';document.getElementById('pPosition').value='';document.getElementById('pPhoto').value='';renderPlayers()};if(file){const reader=new FileReader();reader.onload=()=>save(reader.result);reader.readAsDataURL(file)}else save('')}
+let ownerUnlocked=false,chiefUnlocked=false;
+function ownerLogin(){const entered=document.getElementById('ownerPassword').value;if(entered==='owner2026'){ownerUnlocked=true;chiefUnlocked=false;document.getElementById('role').value='owner';document.getElementById('ownerLoginInfo').textContent='Вход выполнен. Режим владельца активирован.';document.getElementById('chiefLoginInfo').textContent='';syncRole()}else{ownerUnlocked=false;document.getElementById('ownerLoginInfo').textContent='Неверный пароль. Попробуйте ещё раз.';document.getElementById('ownerPassword').value='';}}
+function chiefLogin(){const entered=document.getElementById('chiefPassword').value;if(entered==='owner 1197'){chiefUnlocked=true;ownerUnlocked=false;document.getElementById('role').value='chief';document.getElementById('chiefLoginInfo').textContent='Вход выполнен. Режим главного администратора активирован.';document.getElementById('ownerLoginInfo').textContent='';syncRole()}else{chiefUnlocked=false;document.getElementById('chiefLoginInfo').textContent='Неверный пароль. Попробуйте ещё раз.';document.getElementById('chiefPassword').value='';}}
+function syncRole(){let role=document.getElementById('role').value;if(role==='owner'&&!ownerUnlocked){role='visitor';document.getElementById('role').value='visitor';document.getElementById('ownerLoginInfo').textContent='Сначала введите пароль владельца.'}if(role==='chief'&&!chiefUnlocked){role='visitor';document.getElementById('role').value='visitor';document.getElementById('chiefLoginInfo').textContent='Сначала введите пароль главного администратора.'}const owner=role==='owner',chief=role==='chief',admin=role==='admin';document.getElementById('management').classList.toggle('hidden',!(owner||chief||admin));document.getElementById('publishArea').classList.toggle('hidden',!(owner||chief));document.getElementById('roleInfo').textContent=owner?'Владелец: полный доступ.':chief?'Главный администратор: управление и публикации.':admin?'Администратор: управление игроками, без публикаций.':'Посетитель: просмотр сайта.';document.querySelectorAll('.remove').forEach(b=>b.classList.toggle('hidden',!(owner||chief||admin)));if(typeof renderRequestInbox==='function')renderRequestInbox()}
+document.getElementById('role').addEventListener('change',()=>{syncRole();renderRequestInbox()});
+function publishPost(){const title=document.getElementById('postTitle').value.trim();if(!title)return alert('Введите название публикации');const p=document.createElement('p');p.className='card';p.textContent='📢 '+title;document.getElementById('posts').prepend(p);document.getElementById('postTitle').value=''}
+document.getElementById('mediaInput').addEventListener('change',e=>{const grid=document.getElementById('mediaGrid');[...e.target.files].forEach(file=>{const url=URL.createObjectURL(file),item=document.createElement('div');item.className='media-item';if(file.type.startsWith('video/')){const v=document.createElement('video');v.src=url;v.controls=true;v.onloadedmetadata=()=>{if(v.duration>100||v.duration<1){alert(file.name+': видео должно быть от 1 до 100 секунд.');item.remove()}};item.appendChild(v)}else if(file.type.startsWith('image/')){const img=document.createElement('img');img.src=url;img.alt=file.name;item.appendChild(img)}else return;const label=document.createElement('div');label.textContent=file.name;item.appendChild(label);grid.prepend(item)})});
 
-async function sha256Hex(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
-}
+document.getElementById('adInput').addEventListener('change',e=>{const grid=document.getElementById('adGrid');[...e.target.files].forEach(file=>{const url=URL.createObjectURL(file),item=document.createElement('div');item.className='media-item';if(file.type.startsWith('video/')){const v=document.createElement('video');v.src=url;v.controls=true;v.onloadedmetadata=()=>{if(v.duration>20||v.duration<1){alert(file.name+': рекламное видео должно быть от 1 до 20 секунд.');item.remove()}};item.appendChild(v)}else if(file.type.startsWith('image/')||file.name.toLowerCase().endsWith('.gif')){const img=document.createElement('img');img.src=url;img.alt='Рекламный материал';item.appendChild(img)}else return;const label=document.createElement('div');label.textContent='Реклама • '+file.name;item.appendChild(label);grid.prepend(item)})});
 
-const players = [];
-const opponents = [];
-const regRequests = [];
-let staffVerified = false;
-let currentSide = "home";
-let editingTarget = null;
-let currentMonitor = { type: "poster", src: "", title: "FC DASHT KHOROG · BIG MATCH NIGHT", subtitle: "Главный рекламный монитор — фото, GIF и видео" };
 
-const FORMATIONS = {
-  "4-3-3": { label: "4-3-3 (11×11)", mode: "11", rows: [
-    [{ r: "ЛВ", n: 11, name: "Игрок 11", rat: "7.1", photo: "" }, { r: "ЦН", n: 9, name: "Игрок 9", rat: "7.4", photo: "" }, { r: "ПВ", n: 7, name: "Игрок 7", rat: "7.2", photo: "" }],
-    [{ r: "ЦП", n: 8, name: "Игрок 8", rat: "7.0", photo: "" }, { r: "ОП", n: 6, name: "Игрок 6", rat: "6.9", photo: "" }, { r: "ЦП", n: 10, name: "Игрок 10", rat: "7.3", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Игрок 3", rat: "6.8", photo: "" }, { r: "ЦЗ", n: 4, name: "Игрок 4", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "Игрок 5", rat: "6.9", photo: "" }, { r: "ПЗ", n: 2, name: "Игрок 2", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]},
-  "4-4-2": { label: "4-4-2 классика (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 9, name: "Нападающий 1", rat: "7.3", photo: "" }, { r: "Ф", n: 10, name: "Нападающий 2", rat: "7.1", photo: "" }],
-    [{ r: "ЛП", n: 11, name: "Левый ПЗ", rat: "6.9", photo: "" }, { r: "ЦП", n: 8, name: "Центр ПЗ 1", rat: "7.0", photo: "" }, { r: "ЦП", n: 6, name: "Центр ПЗ 2", rat: "6.9", photo: "" }, { r: "ПП", n: 7, name: "Правый ПЗ", rat: "7.0", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый ЗЩ", rat: "6.8", photo: "" }, { r: "ЦЗ", n: 4, name: "Центр ЗЩ 1", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "Центр ЗЩ 2", rat: "6.9", photo: "" }, { r: "ПЗ", n: 2, name: "Правый ЗЩ", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.1", photo: "" }]
-  ]},
-  "4-2-3-1": { label: "4-2-3-1 (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 9, name: "Форвард", rat: "7.4", photo: "" }],
-    [{ r: "ЛАП", n: 11, name: "Левый АП", rat: "7.0", photo: "" }, { r: "ЦАП", n: 10, name: "Атакующий ПЗ", rat: "7.5", photo: "" }, { r: "ПАП", n: 7, name: "Правый АП", rat: "7.1", photo: "" }],
-    [{ r: "ОП", n: 6, name: "Опорник 1", rat: "6.9", photo: "" }, { r: "ОП", n: 8, name: "Опорник 2", rat: "7.0", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый ЗЩ", rat: "6.8", photo: "" }, { r: "ЦЗ", n: 4, name: "Центр ЗЩ 1", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "Центр ЗЩ 2", rat: "7.0", photo: "" }, { r: "ПЗ", n: 2, name: "Правый ЗЩ", rat: "6.9", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]},
-  "3-5-2": { label: "3-5-2 (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 9, name: "Форвард 1", rat: "7.3", photo: "" }, { r: "Ф", n: 10, name: "Форвард 2", rat: "7.2", photo: "" }],
-    [{ r: "ЛВБ", n: 3, name: "Левый латераль", rat: "6.9", photo: "" }, { r: "ЦП", n: 8, name: "Центр ПЗ 1", rat: "7.1", photo: "" }, { r: "АП", n: 7, name: "Плеймейкер", rat: "7.4", photo: "" }, { r: "ЦП", n: 6, name: "Центр ПЗ 2", rat: "6.9", photo: "" }, { r: "ПВБ", n: 2, name: "Правый латераль", rat: "6.9", photo: "" }],
-    [{ r: "ЦЗ", n: 4, name: "Стоппер 1", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "Либеро", rat: "7.1", photo: "" }, { r: "ЦЗ", n: 15, name: "Стоппер 2", rat: "6.9", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]},
-  "5-3-2": { label: "5-3-2 (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 7, name: "Форвард 1", rat: "7.1", photo: "" }, { r: "Ф", n: 9, name: "Форвард 2", rat: "7.2", photo: "" }],
-    [{ r: "ЦП", n: 27, name: "Центр ПЗ 1", rat: "7.0", photo: "" }, { r: "ЦП", n: 29, name: "Центр ПЗ 2", rat: "6.9", photo: "" }, { r: "ЦП", n: 25, name: "Центр ПЗ 3", rat: "6.8", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый ЗЩ", rat: "6.8", photo: "" }, { r: "ЦЗ", n: 32, name: "ЗЩ 1", rat: "7.1", photo: "" }, { r: "ЦЗ", n: 15, name: "ЗЩ 2", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 6, name: "ЗЩ 3", rat: "7.0", photo: "" }, { r: "ПЗ", n: 2, name: "Правый ЗЩ", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.4", photo: "" }]
-  ]},
-  "4-1-4-1": { label: "4-1-4-1 опорник (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 9, name: "Нападающий", rat: "7.2", photo: "" }],
-    [{ r: "ЛП", n: 11, name: "Левый ПЗ", rat: "6.9", photo: "" }, { r: "ЦП", n: 8, name: "Центр ПЗ 1", rat: "7.1", photo: "" }, { r: "ЦП", n: 10, name: "Центр ПЗ 2", rat: "7.0", photo: "" }, { r: "ПП", n: 7, name: "Правый ПЗ", rat: "6.9", photo: "" }],
-    [{ r: "ОП", n: 6, name: "Опорный ПЗ", rat: "7.2", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый ЗЩ", rat: "6.8", photo: "" }, { r: "ЦЗ", n: 4, name: "Центр ЗЩ 1", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "Центр ЗЩ 2", rat: "6.9", photo: "" }, { r: "ПЗ", n: 2, name: "Правый ЗЩ", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.1", photo: "" }]
-  ]},
-  "3-4-3": { label: "3-4-3 атакующий (11×11)", mode: "11", rows: [
-    [{ r: "ЛВ", n: 11, name: "Левый вингер", rat: "7.2", photo: "" }, { r: "ЦН", n: 9, name: "Центрфорвард", rat: "7.5", photo: "" }, { r: "ПВ", n: 7, name: "Правый вингер", rat: "7.2", photo: "" }],
-    [{ r: "ЛП", n: 3, name: "Левый край", rat: "6.9", photo: "" }, { r: "ЦП", n: 8, name: "Центр ПЗ 1", rat: "7.0", photo: "" }, { r: "ЦП", n: 10, name: "Центр ПЗ 2", rat: "7.1", photo: "" }, { r: "ПП", n: 2, name: "Правый край", rat: "6.9", photo: "" }],
-    [{ r: "ЦЗ", n: 4, name: "Защитник 1", rat: "6.9", photo: "" }, { r: "ЦЗ", n: 5, name: "Защитник 2", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 6, name: "Защитник 3", rat: "6.9", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.1", photo: "" }]
-  ]},
-  "5-4-1": { label: "5-4-1 оборона (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 9, name: "Форвард", rat: "7.1", photo: "" }],
-    [{ r: "ЛП", n: 11, name: "Левый ПЗ", rat: "6.8", photo: "" }, { r: "ЦП", n: 8, name: "Центр ПЗ 1", rat: "6.9", photo: "" }, { r: "ЦП", n: 6, name: "Центр ПЗ 2", rat: "6.9", photo: "" }, { r: "ПП", n: 7, name: "Правый ПЗ", rat: "6.8", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый ЗЩ", rat: "6.7", photo: "" }, { r: "ЦЗ", n: 4, name: "ЗЩ 1", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "ЗЩ 2", rat: "7.1", photo: "" }, { r: "ЦЗ", n: 15, name: "ЗЩ 3", rat: "6.9", photo: "" }, { r: "ПЗ", n: 2, name: "Правый ЗЩ", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.3", photo: "" }]
-  ]},
-  "4-5-1": { label: "4-5-1 плотный центр (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 9, name: "Форвард", rat: "7.2", photo: "" }],
-    [{ r: "ЛП", n: 11, name: "Левый ПЗ", rat: "6.9", photo: "" }, { r: "ЦП", n: 8, name: "Центр 1", rat: "7.0", photo: "" }, { r: "ЦП", n: 10, name: "Центр 2", rat: "7.1", photo: "" }, { r: "ЦП", n: 6, name: "Центр 3", rat: "6.9", photo: "" }, { r: "ПП", n: 7, name: "Правый ПЗ", rat: "6.9", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый ЗЩ", rat: "6.8", photo: "" }, { r: "ЦЗ", n: 4, name: "ЗЩ 1", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "ЗЩ 2", rat: "7.0", photo: "" }, { r: "ПЗ", n: 2, name: "Правый ЗЩ", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.1", photo: "" }]
-  ]},
-  "4-2-2-2": { label: "4-2-2-2 квадрат (11×11)", mode: "11", rows: [
-    [{ r: "Ф", n: 9, name: "Нападающий 1", rat: "7.3", photo: "" }, { r: "Ф", n: 11, name: "Нападающий 2", rat: "7.2", photo: "" }],
-    [{ r: "АП", n: 10, name: "Левый инсайд", rat: "7.3", photo: "" }, { r: "АП", n: 7, name: "Правый инсайд", rat: "7.2", photo: "" }],
-    [{ r: "ОП", n: 6, name: "Опорник 1", rat: "7.0", photo: "" }, { r: "ОП", n: 8, name: "Опорник 2", rat: "7.0", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый ЗЩ", rat: "6.8", photo: "" }, { r: "ЦЗ", n: 4, name: "ЗЩ 1", rat: "7.0", photo: "" }, { r: "ЦЗ", n: 5, name: "ЗЩ 2", rat: "7.0", photo: "" }, { r: "ПЗ", n: 2, name: "Правый ЗЩ", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.1", photo: "" }]
-  ]},
-  "6-2-2-1": { label: "2-2-1 + ВР (6×6)", mode: "six", rows: [
-    [{ r: "НАП", n: 9, name: "Нападающий", rat: "7.4", photo: "" }],
-    [{ r: "ЛПЗ", n: 7, name: "Левый ПЗ", rat: "7.0", photo: "" }, { r: "ППЗ", n: 10, name: "Правый ПЗ", rat: "7.2", photo: "" }],
-    [{ r: "ЛЗЩ", n: 4, name: "Левый ЗЩ", rat: "6.9", photo: "" }, { r: "ПЗЩ", n: 5, name: "Правый ЗЩ", rat: "7.0", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.3", photo: "" }]
-  ]},
-  "6-3-1-1": { label: "3-1-1 + ВР (6×6)", mode: "six", rows: [
-    [{ r: "НАП", n: 9, name: "Нападающий", rat: "7.3", photo: "" }],
-    [{ r: "ЦПЗ", n: 10, name: "Плеймейкер", rat: "7.2", photo: "" }],
-    [{ r: "ЛЗЩ", n: 3, name: "Левый ЗЩ", rat: "6.8", photo: "" }, { r: "ЦЗЩ", n: 4, name: "Центр ЗЩ", rat: "7.1", photo: "" }, { r: "ПЗЩ", n: 2, name: "Правый ЗЩ", rat: "6.8", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]},
-  "6-1-3-1": { label: "1-3-1 + ВР (6×6)", mode: "six", rows: [
-    [{ r: "НАП", n: 9, name: "Нападающий", rat: "7.4", photo: "" }],
-    [{ r: "ФЛ", n: 7, name: "Фланг 1", rat: "7.0", photo: "" }, { r: "ЦПЗ", n: 8, name: "Центр ПЗ", rat: "7.1", photo: "" }, { r: "ФЛ", n: 11, name: "Фланг 2", rat: "7.0", photo: "" }],
-    [{ r: "ЗЩ", n: 4, name: "Защитник", rat: "7.0", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]},
-  "6-2-1-2": { label: "2-1-2 + ВР (6×6)", mode: "six", rows: [
-    [{ r: "ЛФ", n: 11, name: "Форвард 1", rat: "7.2", photo: "" }, { r: "ПФ", n: 9, name: "Форвард 2", rat: "7.3", photo: "" }],
-    [{ r: "ЦПЗ", n: 8, name: "Центр ПЗ", rat: "7.0", photo: "" }],
-    [{ r: "ЛЗЩ", n: 4, name: "Левый ЗЩ", rat: "6.9", photo: "" }, { r: "ПЗЩ", n: 5, name: "Правый ЗЩ", rat: "6.9", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.1", photo: "" }]
-  ]},
-  "futsal-diamond": { label: "Футзал 1-2-1 ромб (5×5)", mode: "futsal", rows: [
-    [{ r: "ПИВ", n: 9, name: "Пивот", rat: "7.5", photo: "" }],
-    [{ r: "ФЛ", n: 7, name: "Крыло 1", rat: "7.1", photo: "" }, { r: "ФЛ", n: 10, name: "Крыло 2", rat: "7.2", photo: "" }],
-    [{ r: "ЗАЩ", n: 4, name: "Защитник", rat: "7.0", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.3", photo: "" }]
-  ]},
-  "futsal-2-2": { label: "Футзал 2-2 квадрат (5×5)", mode: "futsal", rows: [
-    [{ r: "АТ", n: 9, name: "Атакующий 1", rat: "7.3", photo: "" }, { r: "АТ", n: 10, name: "Атакующий 2", rat: "7.2", photo: "" }],
-    [{ r: "ОБ", n: 4, name: "Оборона 1", rat: "7.0", photo: "" }, { r: "ОБ", n: 5, name: "Оборона 2", rat: "7.0", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]},
-  "futsal-y": { label: "Футзал 1-1-2 Y-схема (5×5)", mode: "futsal", rows: [
-    [{ r: "АТ", n: 9, name: "Форвард 1", rat: "7.3", photo: "" }, { r: "АТ", n: 7, name: "Форвард 2", rat: "7.1", photo: "" }],
-    [{ r: "ЦП", n: 8, name: "Разыгрывающий", rat: "7.2", photo: "" }],
-    [{ r: "ЗАЩ", n: 4, name: "Защитник", rat: "7.0", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]},
-  "futsal-3-1": { label: "Футзал 3-1 столб (5×5)", mode: "futsal", rows: [
-    [{ r: "СТОЛБ", n: 9, name: "Столб", rat: "7.4", photo: "" }],
-    [{ r: "ЛЗ", n: 3, name: "Левый", rat: "6.9", photo: "" }, { r: "ЦЗ", n: 4, name: "Центр", rat: "7.1", photo: "" }, { r: "ПЗ", n: 2, name: "Правый", rat: "6.9", photo: "" }],
-    [{ r: "ВР", n: 1, name: "Вратарь", rat: "7.2", photo: "" }]
-  ]}
-};
-
-function cloneFormation(key) {
-  const f = FORMATIONS[key] || FORMATIONS["4-3-3"];
-  return {
-    key,
-    rows: f.rows.map(r => r.map(p => ({ ...p, card: "none" }))),
-    subs: [
-      { r: "ПЗ", n: 12, name: "Запасной 1", rat: "6.7", min: "62'", card: "none", photo: "" },
-      { r: "НАП", n: 14, name: "Запасной 2", rat: "6.8", min: "74'", card: "yellow", photo: "" },
-      { r: "ЗЩ", n: 16, name: "Запасной 3", rat: "6.6", min: "81'", card: "none", photo: "" }
-    ]
-  };
-}
-
-const sideState = {
-  home: { teamName: "FC DASHT KHOROG", data: cloneFormation("4-3-3") },
-  away: { teamName: "Команда соперника", data: cloneFormation("4-2-3-1") }
-};
-
-function selectSide(side) {
-  currentSide = side;
-  document.getElementById("tabHomeTeam").classList.toggle("active", side === "home");
-  document.getElementById("tabAwayTeam").classList.toggle("active", side === "away");
-  closeEditor();
-  renderLineupBoard();
-}
-
-function updateAwayName(val) {
-  sideState.away.teamName = val.trim() || "Команда соперника";
-  document.getElementById("awayTabLabel").textContent = sideState.away.teamName;
-  if (currentSide === "away") renderLineupBoard();
-}
-
-function changeFormation(key) {
-  sideState[currentSide].data = cloneFormation(key);
-  closeEditor();
-  renderLineupBoard();
-}
-
-function resetCurrentSide() {
-  const curKey = sideState[currentSide].data.key;
-  sideState[currentSide].data = cloneFormation(curKey);
-  closeEditor();
-  renderLineupBoard();
-}
-
-function ratingClass(val) {
-  const num = parseFloat(val);
-  if (isNaN(num)) return "";
-  if (num >= 7.2) return "good";
-  if (num < 6.5) return "low";
-  return "";
-}
-
-function avatarInnerHtml(p) {
-  if (p.photo) {
-    return `<img class="p-photo-img" src="${p.photo}" alt="${escapeHtml(p.name)}">`;
-  }
-  return `<span>⚽</span>`;
-}
-
-function renderLineupBoard() {
-  const st = sideState[currentSide];
-  const fMeta = FORMATIONS[st.data.key] || FORMATIONS["4-3-3"];
-  document.getElementById("formationSelect").value = st.data.key;
-  document.getElementById("activeFormationBadge").textContent = fMeta.label;
-  document.getElementById("pitchTeamHeading").textContent = st.teamName;
-  document.getElementById("pitchFormationText").textContent = "Схема: " + fMeta.label;
-
-  const stage = document.getElementById("pitchStage");
-  stage.className = "pitch-stage" + (fMeta.mode === "futsal" ? " futsal-mode" : fMeta.mode === "six" ? " six-mode" : "");
-
-  const rowsWrap = document.getElementById("pitchRows");
-  rowsWrap.innerHTML = st.data.rows.map((row, rIdx) => `
-    <div class="line-row">
-      ${row.map((p, pIdx) => {
-        const cardHtml = p.card === "yellow" ? `<span class="p-card yellow"></span>` : p.card === "red" ? `<span class="p-card red"></span>` : "";
-        return `
-          <div class="p-node" onclick="openEditor('row', ${rIdx}, ${pIdx})">
-            <div class="p-avatar-wrap">
-              <span class="p-num">${escapeHtml(p.n)}</span>
-              ${cardHtml}
-              ${avatarInnerHtml(p)}
-              <span class="p-pos-badge">${escapeHtml(p.r)}</span>
-            </div>
-            <span class="p-rating ${ratingClass(p.rat)}">${escapeHtml(p.rat)}</span>
-            <span class="p-name">${escapeHtml(p.name)}</span>
-            <span class="p-role">${escapeHtml(p.r)}</span>
-          </div>`;
-      }).join("")}
-    </div>
-  `).join("");
-
-  const subsRow = document.getElementById("subsRow");
-  subsRow.innerHTML = st.data.subs.map((s, sIdx) => `
-    <div class="sub-chip" onclick="openEditor('sub', ${sIdx}, 0)">
-      <div class="sub-mini-photo">${s.photo ? `<img class="p-photo-img" src="${s.photo}" alt="${escapeHtml(s.name)}">` : `⚽`}</div>
-      <div>
-        <div><span class="note">${escapeHtml(s.min)}</span> <b>#${escapeHtml(s.n)}</b> <span>${escapeHtml(s.name)}</span></div>
-        <div style="margin-top:2px"><span class="sub-pos">${escapeHtml(s.r || "ЗАП")}</span> <span class="pill" style="padding:1px 6px">${escapeHtml(s.rat)}</span></div>
-      </div>
-    </div>
-  `).join("");
-}
-
-function populateSquadSelect() {
-  const sel = document.getElementById("editFromSquad");
-  const cur = sel.value;
-  sel.innerHTML = `<option value="">Выбрать фото и данные из «Игроков клуба»...</option>` +
-    players.map((pl, idx) => `<option value="${idx}">#${pl.number || "—"} ${escapeHtml(pl.name)} (${escapeHtml(pl.position || "Без позиции")})</option>`).join("");
-  if (cur) sel.value = cur;
-}
-
-function applySquadPlayerToEditor(idxStr) {
-  if (idxStr === "") return;
-  const pl = players[Number(idxStr)];
-  if (!pl) return;
-  document.getElementById("editPlayerName").value = pl.name;
-  if (pl.number) document.getElementById("editPlayerNum").value = pl.number;
-  if (pl.position) document.getElementById("editPlayerPos").value = pl.position;
-  if (pl.photo && editingTarget) {
-    const p = editingTarget.kind === "row"
-      ? sideState[currentSide].data.rows[editingTarget.a][editingTarget.b]
-      : sideState[currentSide].data.subs[editingTarget.a];
-    p.photo = pl.photo;
-  }
-}
-
-function openEditor(kind, a, b) {
-  editingTarget = { kind, a, b };
-  const p = kind === "row" ? sideState[currentSide].data.rows[a][b] : sideState[currentSide].data.subs[a];
-  document.getElementById("editPlayerName").value = p.name;
-  document.getElementById("editPlayerPos").value = p.r || "";
-  document.getElementById("editPlayerNum").value = p.n;
-  document.getElementById("editPlayerRating").value = p.rat;
-  document.getElementById("editPlayerCard").value = p.card || "none";
-  document.getElementById("editPlayerPhoto").value = "";
-  populateSquadSelect();
-  document.getElementById("editFromSquad").value = "";
-  document.getElementById("playerEditor").classList.remove("hidden");
-}
-
-function closeEditor() {
-  editingTarget = null;
-  document.getElementById("playerEditor").classList.add("hidden");
-}
-
-function savePlayerEdit() {
-  if (!editingTarget) return;
-  const { kind, a, b } = editingTarget;
-  const p = kind === "row" ? sideState[currentSide].data.rows[a][b] : sideState[currentSide].data.subs[a];
-  p.name = document.getElementById("editPlayerName").value.trim() || p.name;
-  p.r = document.getElementById("editPlayerPos").value.trim() || p.r;
-  p.n = document.getElementById("editPlayerNum").value || p.n;
-  p.rat = document.getElementById("editPlayerRating").value || p.rat;
-  p.card = document.getElementById("editPlayerCard").value;
-  const file = document.getElementById("editPlayerPhoto").files[0];
-  const finish = () => { closeEditor(); renderLineupBoard(); };
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = () => { p.photo = reader.result; finish(); };
-    reader.readAsDataURL(file);
-  } else {
-    finish();
-  }
-}
-
-function renderMonitor() {
-  const stage = document.getElementById("topMonitorStage");
-  const cap = document.getElementById("topMonitorText");
-  if (!currentMonitor.src) {
-    stage.innerHTML = `
-      <div class="ad-monitor-poster">
-        <div>
-          <div class="pill" style="margin-bottom:8px">FC DASHT KHOROG · PARTNER & MATCH SCREEN</div>
-          <h2>${escapeHtml(currentMonitor.title)}</h2>
-          <div class="muted" style="font-size:14px">${escapeHtml(currentMonitor.subtitle)}</div>
-        </div>
-      </div>`;
-  } else if (currentMonitor.type === "video") {
-    stage.innerHTML = `<video src="${currentMonitor.src}" autoplay loop muted playsinline controls></video>`;
-  } else {
-    stage.innerHTML = `<img src="${currentMonitor.src}" alt="Рекламный монитор">`;
-  }
-  cap.textContent = currentMonitor.title + (currentMonitor.subtitle ? " — " + currentMonitor.subtitle : "");
-}
-
-function escapeHtml(str) {
-  return String(str || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-}
-
-function renderPlayers() {
-  const root = document.getElementById("roster");
-  root.innerHTML = "";
-  players.forEach((p, i) => {
-    const el = document.createElement("div");
-    el.className = "player";
-    const img = document.createElement("img");
-    img.alt = "Фото " + p.name;
-    img.style.cssText = "width:100%;height:145px;object-fit:cover;border-radius:11px;margin-bottom:10px;background:#1a2850";
-    img.src = p.photo || ("data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><rect width="100%" height="100%" fill="#1a2850"/><text x="50%" y="55%" fill="#e8c66a" font-size="54" text-anchor="middle">⚽</text></svg>'));
-    el.appendChild(img);
-
-    const num = document.createElement("div");
-    num.className = "number";
-    num.textContent = String(p.number || "—").padStart(2, "0");
-    el.appendChild(num);
-
-    const name = document.createElement("b");
-    name.textContent = p.name;
-    el.appendChild(name);
-
-    const pos = document.createElement("small");
-    pos.textContent = (p.position || "Позиция не указана") + " • " + (p.status || "Статус не указан");
-    pos.style.display = "block";
-    pos.style.color = p.status === "Играет" ? "#b9e889" : "#f0bd83";
-    el.appendChild(pos);
-
-    const del = document.createElement("button");
-    del.className = "smallbtn danger remove hidden";
-    del.style.marginTop = "10px";
-    del.textContent = "Удалить";
-    del.onclick = () => { players.splice(i, 1); renderPlayers(); };
-    el.appendChild(del);
-
-    root.appendChild(el);
-  });
-  document.getElementById("playerCount").textContent = players.length + " PLAYERS";
-  document.getElementById("emptyRoster").classList.toggle("hidden", players.length > 0);
-  populateSquadSelect();
-  syncRole();
-}
-
-function addPlayer() {
-  const name = document.getElementById("pName").value.trim();
-  const number = document.getElementById("pNumber").value;
-  const position = document.getElementById("pPosition").value.trim();
-  const status = document.getElementById("pStatus").value;
-  const file = document.getElementById("pPhoto").files[0];
-  if (!name) return alert("Введите имя игрока");
-  const save = photo => {
-    players.push({ name, number, position, status, photo });
-    document.getElementById("pName").value = "";
-    document.getElementById("pNumber").value = "";
-    document.getElementById("pPosition").value = "";
-    document.getElementById("pPhoto").value = "";
-    renderPlayers();
-  };
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = () => save(reader.result);
-    reader.readAsDataURL(file);
-  } else save("");
-}
-
-function renderOpponents() {
-  const box = document.getElementById("opponentList");
-  box.innerHTML = "";
-  opponents.forEach((op, idx) => {
-    const card = document.createElement("div");
-    card.className = "player";
-    const img = document.createElement("img");
-    img.alt = "Соперник " + op.name;
-    img.style.cssText = "width:100%;height:140px;object-fit:cover;border-radius:11px;margin-bottom:10px;background:#1a2850";
-    img.src = op.photo || ("data:image/svg+xml;charset=UTF-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="300" height="180"><rect width="100%" height="100%" fill="#17254b"/><text x="50%" y="55%" fill="#38bdf8" font-size="48" text-anchor="middle">🛡️vs⚽</text></svg>'));
-    card.appendChild(img);
-
-    const pill = document.createElement("div");
-    pill.className = "pill";
-    pill.style.marginBottom = "6px";
-    pill.textContent = op.format || "11×11";
-    card.appendChild(pill);
-
-    const b = document.createElement("b");
-    b.textContent = op.name;
-    card.appendChild(b);
-
-    const sm = document.createElement("small");
-    sm.style.display = "block";
-    sm.style.marginTop = "4px";
-    sm.textContent = [op.city, op.note].filter(Boolean).join(" • ") || "Соперник добавлен вручную";
-    card.appendChild(sm);
-
-    const useBtn = document.createElement("button");
-    useBtn.className = "smallbtn okbtn";
-    useBtn.style.marginTop = "10px";
-    useBtn.style.marginRight = "6px";
-    useBtn.textContent = "В состав соперника";
-    useBtn.onclick = () => {
-      document.getElementById("customOpponentTitle").value = op.name;
-      updateAwayName(op.name);
-      selectSide("away");
-      document.getElementById("lineup").scrollIntoView({ behavior: "smooth" });
-    };
-    card.appendChild(useBtn);
-
-    const del = document.createElement("button");
-    del.className = "smallbtn danger";
-    del.style.marginTop = "10px";
-    del.textContent = "Удалить";
-    del.onclick = () => { opponents.splice(idx, 1); renderOpponents(); };
-    card.appendChild(del);
-
-    box.appendChild(card);
-  });
-  document.getElementById("opponentCount").textContent = opponents.length + " TEAMS";
-  document.getElementById("emptyOpponents").classList.toggle("hidden", opponents.length > 0);
-}
-
-function addOpponent() {
-  const name = document.getElementById("oppName").value.trim();
-  const city = document.getElementById("oppCity").value.trim();
-  const format = document.getElementById("oppFormat").value;
-  const note = document.getElementById("oppNote").value.trim();
-  const file = document.getElementById("oppPhoto").files[0];
-  if (!name) return alert("Введите название команды соперника");
-  const finish = photo => {
-    opponents.push({ name, city, format, note, photo });
-    document.getElementById("oppName").value = "";
-    document.getElementById("oppCity").value = "";
-    document.getElementById("oppNote").value = "";
-    document.getElementById("oppPhoto").value = "";
-    renderOpponents();
-  };
-  if (file) {
-    const reader = new FileReader();
-    reader.onload = () => finish(reader.result);
-    reader.readAsDataURL(file);
-  } else finish("");
-}
-
-function requestRegistration() {
-  const name = document.getElementById("regName").value.trim();
-  const email = document.getElementById("regEmail").value.trim().toLowerCase();
-  const pass = document.getElementById("regPass").value.trim();
-  const msg = document.getElementById("regMsg");
-  if (!email || !email.includes("@") || !pass) {
-    msg.textContent = "Введите корректный email и пароль.";
-    msg.style.color = "#fca5a5";
-    return;
-  }
-  const existing = regRequests.find(r => r.email === email);
-  if (existing) {
-    msg.textContent = existing.approved
-      ? "Этот email уже одобрен. Нажмите «Войти по email»."
-      : "Заявка уже отправлена и ждёт одобрения Владельца или Главного администратора.";
-    msg.style.color = "#fde68a";
-    return;
-  }
-  regRequests.push({ name: name || email, email, pass, approved: false });
-  document.getElementById("regPass").value = "";
-  msg.textContent = "Заявка отправлена. Вход заблокирован до одобрения Владельцем или Главным администратором.";
-  msg.style.color = "#fde68a";
-  renderRequests();
-}
-
-function loginApprovedUser() {
-  const email = document.getElementById("regEmail").value.trim().toLowerCase();
-  const pass = document.getElementById("regPass").value.trim();
-  const msg = document.getElementById("regMsg");
-  const found = regRequests.find(r => r.email === email);
-  if (!found || found.pass !== pass) {
-    msg.textContent = "Неверный email или пароль, либо заявка ещё не подана.";
-    msg.style.color = "#fca5a5";
-    return;
-  }
-  if (!found.approved) {
-    msg.textContent = "Доступ запрещён: аккаунт ещё не одобрен.";
-    msg.style.color = "#fca5a5";
-    return;
-  }
-  msg.textContent = "Вход выполнен: " + found.email;
-  msg.style.color = "#7ee787";
-}
-
-function toggleStaffBox() {
-  document.getElementById("staffAuthBox").classList.toggle("hidden");
-}
-
-async function unlockStaffMode() {
-  const pass = document.getElementById("staffPass").value.trim();
-  if (!pass) {
-    alert("Введите пароль");
-    return;
-  }
-  const digest = await sha256Hex(pass);
-  if (digest !== STAFF_PASS_HASH) {
-    alert("Неверный пароль");
-    return;
-  }
-  document.getElementById("staffPass").value = "";
-  staffVerified = true;
-  syncRole();
-  renderRequests();
-}
-
-function lockStaffMode() {
-  staffVerified = false;
-  document.getElementById("staffPass").value = "";
-  syncRole();
-}
-
-function syncRole() {
-  const role = document.getElementById("role").value;
-  const activeStaff = staffVerified && (role === "owner" || role === "chief" || role === "admin");
-  const canApproveOrPublish = staffVerified && (role === "owner" || role === "chief");
-
-  document.getElementById("management").classList.toggle("hidden", !activeStaff);
-  document.getElementById("publishArea").classList.toggle("hidden", !canApproveOrPublish);
-  document.getElementById("approvalPanel").classList.toggle("hidden", !canApproveOrPublish);
-
-  document.getElementById("roleInfo").textContent = staffVerified
-    ? (role === "owner" ? "Вход выполнен: Владелец." : role === "chief" ? "Вход выполнен: Главный администратор." : "Вход выполнен: Администратор.")
-    : "Доступ закрыт.";
-
-  document.querySelectorAll(".remove").forEach(b => b.classList.toggle("hidden", !activeStaff));
-}
-
-document.getElementById("role").addEventListener("change", syncRole);
-
-function renderRequests() {
-  const list = document.getElementById("requestsList");
-  if (!regRequests.length) {
-    list.innerHTML = '<p class="muted">Заявок пока нет.</p>';
-    return;
-  }
-  list.innerHTML = regRequests.map((r, i) => `
-    <div class="req-card">
-      <div>
-        <b>${escapeHtml(r.name)}</b> <span class="muted">(${escapeHtml(r.email)})</span><br>
-        <span class="${r.approved ? "status-approved" : "status-pending"}">${r.approved ? "ОДОБРЕНО" : "ОЖИДАЕТ ДОСТУП"}</span>
-      </div>
-      <div>
-        ${!r.approved ? `<button class="smallbtn" onclick="approveRequest(${i})">Одобрить доступ</button>` : ""}
-        <button class="smallbtn danger" onclick="removeRequest(${i})">Удалить</button>
-      </div>
-    </div>
-  `).join("");
-}
-
-function approveRequest(i) {
-  regRequests[i].approved = true;
-  renderRequests();
-}
-
-function removeRequest(i) {
-  regRequests.splice(i, 1);
-  renderRequests();
-}
-
-function publishPost() {
-  const title = document.getElementById("postTitle").value.trim();
-  if (!title) return alert("Введите название публикации");
-  const p = document.createElement("p");
-  p.className = "card";
-  p.textContent = "📢 " + title;
-  document.getElementById("posts").prepend(p);
-  document.getElementById("postTitle").value = "";
-}
-
-async function updateMonitorFromAdmin() {
-  const title = document.getElementById("postTitle").value.trim();
-  const file = document.getElementById("monitorFile").files[0];
-  if (title) currentMonitor.title = title;
-  if (file) {
-    const isVideo = file.type.startsWith("video/");
-    currentMonitor.type = isVideo ? "video" : "image";
-    currentMonitor.src = URL.createObjectURL(file);
-    currentMonitor.subtitle = file.name;
-  } else if (!title) {
-    return alert("Выберите фото/GIF/видео или введите заголовок для главного монитора");
-  }
-  renderMonitor();
-  const pat = document.getElementById("staffPat").value.trim();
-  if (pat && pat.startsWith("github_pat_") && file) {
-    try {
-      document.getElementById("ghSyncStatus").textContent = "Загружаю файл монитора в GitHub...";
-      const ext = (file.name.split(".").pop() || "bin").toLowerCase().replace(/[^a-z0-9]/g, "");
-      const path = "media/monitor_" + Date.now() + "." + ext;
-      const b64 = await fileToB64(file);
-      await putGh(path, b64, "Update monitor media " + path, pat);
-      const bannerJson = { type: currentMonitor.type, media: path, title: currentMonitor.title, text: currentMonitor.subtitle };
-      await putGh("banner.json", utf8ToB64(bannerJson), "Update banner.json", pat);
-      document.getElementById("ghSyncStatus").textContent = "Сохранено в GitHub (" + path + " и banner.json).";
-    } catch (e) {
-      document.getElementById("ghSyncStatus").textContent = "Локально обновлено, ошибка GitHub: " + e.message;
-    }
-  }
-}
-
-function fileToB64(file) {
-  return new Promise((resolve, reject) => {
-    const r = new FileReader();
-    r.onload = () => resolve(String(r.result).split(",")[1]);
-    r.onerror = reject;
-    r.readAsDataURL(file);
-  });
-}
-
-function utf8ToB64(obj) {
-  const bytes = new TextEncoder().encode(JSON.stringify(obj, null, 2));
-  let bin = "";
-  bytes.forEach(b => bin += String.fromCharCode(b));
-  return btoa(bin);
-}
-
-async function putGh(path, b64, message, pat) {
-  const getUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}?ref=${BRANCH}`;
-  let sha = null;
-  const g = await fetch(getUrl, { headers: { Authorization: "Bearer " + pat } });
-  if (g.ok) {
-    const j = await g.json();
-    sha = j.sha;
-  }
-  const putUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`;
-  const body = { message, content: b64, branch: BRANCH };
-  if (sha) body.sha = sha;
-  const res = await fetch(putUrl, {
-    method: "PUT",
-    headers: { Authorization: "Bearer " + pat, "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
-  if (!res.ok) throw new Error(res.status);
-}
-
-document.getElementById("mediaInput").addEventListener("change", e => {
-  const grid = document.getElementById("mediaGrid");
-  [...e.target.files].forEach(file => {
-    const url = URL.createObjectURL(file);
-    const item = document.createElement("div");
-    item.className = "media-item";
-    if (file.type.startsWith("video/")) {
-      const v = document.createElement("video");
-      v.src = url;
-      v.controls = true;
-      v.onloadedmetadata = () => { if (v.duration > 100 || v.duration < 1) { alert(file.name + ": видео должно быть от 1 до 100 секунд."); item.remove(); } };
-      item.appendChild(v);
-    } else if (file.type.startsWith("image/")) {
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = file.name;
-      item.appendChild(img);
-    } else return;
-    const label = document.createElement("div");
-    label.textContent = file.name;
-    item.appendChild(label);
-    grid.prepend(item);
-  });
+const REQUESTS_KEY='fc_dasht_khorog_requests_v1';
+function getRequests(){try{return JSON.parse(localStorage.getItem(REQUESTS_KEY)||'[]')}catch(e){return []}}
+function saveRequests(items){localStorage.setItem(REQUESTS_KEY,JSON.stringify(items))}
+document.getElementById('publicRequestForm').addEventListener('submit',function(e){
+ e.preventDefault();
+ const item={id:Date.now(),name:document.getElementById('reqName').value.trim(),email:document.getElementById('reqEmail').value.trim(),phone:document.getElementById('reqPhone').value.trim(),type:document.getElementById('reqType').value,message:document.getElementById('reqMessage').value.trim(),date:new Date().toLocaleString('ru-RU'),status:'Новая'};
+ const items=getRequests();items.unshift(item);saveRequests(items);
+ document.getElementById('requestFeedback').textContent='Заявка сохранена в этом браузере. Спасибо! Для реального получения заявок с других устройств подключите сервер.';
+ this.reset();renderRequestInbox();
 });
+function renderRequestInbox(){
+ const root=document.getElementById('requestInbox');if(!root)return;
+ const role=document.getElementById('role').value;
+ if(!((role==='owner'&&ownerUnlocked)||(role==='chief'&&chiefUnlocked))){root.innerHTML='<p class="note">Войдите как владелец или главный администратор, чтобы просматривать заявки.</p>';return}
+ const items=getRequests();
+ if(!items.length){root.innerHTML='<p class="muted">Пока заявок нет.</p>';return}
+ root.innerHTML='';
+ items.forEach(item=>{
+  const card=document.createElement('div');card.className='card';card.style.margin='10px 0';
+  const title=document.createElement('h4');title.textContent=item.type+' — '+item.status;card.appendChild(title);
+  const details=document.createElement('p');details.className='muted';details.textContent=item.name+' • '+item.email+(item.phone?' • '+item.phone:'')+' • '+item.date;card.appendChild(details);
+  const msg=document.createElement('p');msg.textContent=item.message;card.appendChild(msg);
+  const actions=document.createElement('div');actions.className='formrow';
+  const done=document.createElement('button');done.className='smallbtn';done.textContent='Отметить рассмотренной';done.onclick=()=>{const all=getRequests();const found=all.find(x=>x.id===item.id);if(found)found.status='Рассмотрена';saveRequests(all);renderRequestInbox()};actions.appendChild(done);
+  const reply=document.createElement('a');reply.className='btn ghost';reply.href='mailto:'+encodeURIComponent(item.email)+'?subject='+encodeURIComponent('FC DASHT KHOROG — ответ на вашу заявку');reply.textContent='Ответить по email';actions.appendChild(reply);
+  const del=document.createElement('button');del.className='smallbtn danger';del.textContent='Удалить';del.onclick=()=>{saveRequests(getRequests().filter(x=>x.id!==item.id));renderRequestInbox()};actions.appendChild(del);
+  card.appendChild(actions);root.appendChild(card);
+ });
+}
 
-document.getElementById("adInput").addEventListener("change", e => {
-  const grid = document.getElementById("adGrid");
-  [...e.target.files].forEach((file, idx) => {
-    const url = URL.createObjectURL(file);
-    const item = document.createElement("div");
-    item.className = "media-item";
-    const isVid = file.type.startsWith("video/");
-    const isImg = file.type.startsWith("image/") || file.name.toLowerCase().endsWith(".gif");
-    if (isVid) {
-      const v = document.createElement("video");
-      v.src = url;
-      v.controls = true;
-      v.onloadedmetadata = () => { if (v.duration > 20 || v.duration < 1) { alert(file.name + ": рекламное видео должно быть от 1 до 20 секунд."); item.remove(); } };
-      item.appendChild(v);
-    } else if (isImg) {
-      const img = document.createElement("img");
-      img.src = url;
-      img.alt = "Рекламный материал";
-      item.appendChild(img);
-    } else return;
-    if (idx === 0) {
-      currentMonitor = { type: isVid ? "video" : "image", src: url, title: "Реклама · " + file.name, subtitle: "Активный баннер на главном экране" };
-      renderMonitor();
-    }
-    const label = document.createElement("div");
-    label.textContent = "Реклама • " + file.name;
-    item.appendChild(label);
-    grid.prepend(item);
-  });
-});
-
-document.getElementById("year").textContent = new Date().getFullYear();
-renderLineupBoard();
-renderMonitor();
-renderPlayers();
-renderOpponents();
-renderRequests();
+document.getElementById('year').textContent=new Date().getFullYear();renderPlayers();
 </script>
 </body></html>
